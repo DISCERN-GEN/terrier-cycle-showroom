@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BecomeAnAgentRouteImport } from './routes/become-an-agent'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DesignYourTerrierRouteImport } from './routes/design-your-terrier'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WholesaleRouteImport } from './routes/wholesale'
+import { Route as RangeIndexRouteImport } from './routes/range.index'
+import { Route as RangeSizeRouteImport } from './routes/range.$size'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BecomeAnAgentRoute = BecomeAnAgentRouteImport.update({
+  id: '/become-an-agent',
+  path: '/become-an-agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignYourTerrierRoute = DesignYourTerrierRouteImport.update({
+  id: '/design-your-terrier',
+  path: '/design-your-terrier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WholesaleRoute = WholesaleRouteImport.update({
+  id: '/wholesale',
+  path: '/wholesale',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RangeIndexRoute = RangeIndexRouteImport.update({
+  id: '/range/',
+  path: '/range/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RangeSizeRoute = RangeSizeRouteImport.update({
+  id: '/range/$size',
+  path: '/range/$size',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/become-an-agent': typeof BecomeAnAgentRoute
+  '/contact': typeof ContactRoute
+  '/design-your-terrier': typeof DesignYourTerrierRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/wholesale': typeof WholesaleRoute
+  '/range/$size': typeof RangeSizeRoute
+  '/range/': typeof RangeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/become-an-agent': typeof BecomeAnAgentRoute
+  '/contact': typeof ContactRoute
+  '/design-your-terrier': typeof DesignYourTerrierRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/wholesale': typeof WholesaleRoute
+  '/range/$size': typeof RangeSizeRoute
+  '/range': typeof RangeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/become-an-agent': typeof BecomeAnAgentRoute
+  '/contact': typeof ContactRoute
+  '/design-your-terrier': typeof DesignYourTerrierRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
+  '/wholesale': typeof WholesaleRoute
+  '/range/$size': typeof RangeSizeRoute
+  '/range/': typeof RangeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/become-an-agent'
+    | '/contact'
+    | '/design-your-terrier'
+    | '/privacy'
+    | '/terms'
+    | '/wholesale'
+    | '/range/$size'
+    | '/range/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/become-an-agent'
+    | '/contact'
+    | '/design-your-terrier'
+    | '/privacy'
+    | '/terms'
+    | '/wholesale'
+    | '/range/$size'
+    | '/range'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/become-an-agent'
+    | '/contact'
+    | '/design-your-terrier'
+    | '/privacy'
+    | '/terms'
+    | '/wholesale'
+    | '/range/$size'
+    | '/range/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BecomeAnAgentRoute: typeof BecomeAnAgentRoute
+  ContactRoute: typeof ContactRoute
+  DesignYourTerrierRoute: typeof DesignYourTerrierRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
+  WholesaleRoute: typeof WholesaleRoute
+  RangeSizeRoute: typeof RangeSizeRoute
+  RangeIndexRoute: typeof RangeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/become-an-agent': {
+      id: '/become-an-agent'
+      path: '/become-an-agent'
+      fullPath: '/become-an-agent'
+      preLoaderRoute: typeof BecomeAnAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design-your-terrier': {
+      id: '/design-your-terrier'
+      path: '/design-your-terrier'
+      fullPath: '/design-your-terrier'
+      preLoaderRoute: typeof DesignYourTerrierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wholesale': {
+      id: '/wholesale'
+      path: '/wholesale'
+      fullPath: '/wholesale'
+      preLoaderRoute: typeof WholesaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/range/': {
+      id: '/range/'
+      path: '/range'
+      fullPath: '/range/'
+      preLoaderRoute: typeof RangeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/range/$size': {
+      id: '/range/$size'
+      path: '/range/$size'
+      fullPath: '/range/$size'
+      preLoaderRoute: typeof RangeSizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BecomeAnAgentRoute: BecomeAnAgentRoute,
+  ContactRoute: ContactRoute,
+  DesignYourTerrierRoute: DesignYourTerrierRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
+  WholesaleRoute: WholesaleRoute,
+  RangeSizeRoute: RangeSizeRoute,
+  RangeIndexRoute: RangeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

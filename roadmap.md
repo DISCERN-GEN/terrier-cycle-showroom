@@ -1,0 +1,2 @@
+- [x] Build VaVa Voom site per PDF spec
+- [x] Match 12"-24" bike photos to their catalogue cards and detail pages

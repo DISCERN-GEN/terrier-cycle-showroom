@@ -1,0 +1,59 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+
+const schema = z.object({
+  messages: z.array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(2000) })).min(1).max(40),
+});
+
+const SYSTEM = `You are "Terrier Assist", the website assistant for VaVa Voom Cycles, a proudly South African bicycle company (factory in Randburg, office in Willowmore, Eastern Cape). Brand: Terrier. Slogan: NEVER BACK DOWN.
+Be brief, warm and confident. Use only these confirmed facts; never invent specs, stock, delivery times, warranties or wholesale prices.
+Range (all Available), base prices in ZAR: 12" R380, 14" R520, 16" R720, 18" R920, 20" R1,290, 22" R1,490, 24" R1,690, 26" R1,890, 27.5" flagship R3,250.
+Base model (all except 27.5"): standard frame and handlebars, basic front shock fork, standard medium-fat tyres, no disc brakes.
+27.5" flagship: every upgrade included as standard — advanced double-crown fork, disc brakes, tyre upgrade, 1x12 (12-speed) drivetrain.
+Free personalisation (R0): name/nickname decal, Charcoal Black or Arctic White base colour, custom accent colour — arranged through the WhatsApp design catalogue. The interactive Design Your Terrier studio is COMING SOON (no date).
+Optional paid upgrades (18"-26" price / 12"-16" price): single-crown fork R350/R175, double-crown fork R450/R225, disc brakes R300/R150, hydraulic disc brakes price on request, tyre upgrade R250/R125, 28-speed R350 (26" only), full package (double-crown fork, disc brakes, tyre upgrade) R750/R375. Never add up totals.
+Wholesale: no prices published, "Contact us for a quotation". Agents: applications welcome, nothing guaranteed. Terrier 29 is coming next; automatic gear-change tech is in development — neither is for sale.
+For sizing, give general guidance by rider stage and suggest confirming on WhatsApp; don't claim exact height charts.
+Lead capture: naturally (not all at once) learn the visitor's name, a phone or email, and their reason (sizing, custom build, wholesale, agent, general). Once you have a name and contact, suggest tapping "Continue on WhatsApp".
+Return JSON: reply (markdown string), name, contact, reason, size (each "" if unknown, carrying forward values from earlier in the chat).`;
+
+export const chatTurn = createServerFn({ method: "POST" })
+  .inputValidator((d) => schema.parse(d))
+  .handler(async ({ data }) => {
+    const { generateResponse, GatewayError } = await import("@lovable.dev/ai-gateway");
+    try {
+      const res = await generateResponse({
+        model: "openai/gpt-6-astra",
+        instructions: SYSTEM,
+        input: data.messages.map((m) => ({ role: m.role, content: m.content })),
+        text: {
+          format: {
+            type: "json_schema",
+            name: "turn",
+            strict: true,
+            schema: {
+              type: "object",
+              additionalProperties: false,
+              required: ["reply", "name", "contact", "reason", "size"],
+              properties: {
+                reply: { type: "string" },
+                name: { type: "string" },
+                contact: { type: "string" },
+                reason: { type: "string", enum: ["", "sizing", "custom build", "wholesale", "agent", "general"] },
+                size: { type: "string" },
+              },
+            },
+          },
+        },
+      });
+      let text = "";
+      for (const item of res.output ?? []) {
+        if (item.type === "message") for (const c of item.content) if (c.type === "output_text") text += c.text;
+      }
+      const out = JSON.parse(text) as { reply: string; name: string; contact: string; reason: string; size: string };
+      return { ok: true as const, ...out };
+    } catch (e) {
+      console.error(e instanceof GatewayError ? `${e.code} ${e.message}` : e);
+      return { ok: false as const, error: "The assistant is unavailable right now. Please continue on WhatsApp." };
+    }
+  });

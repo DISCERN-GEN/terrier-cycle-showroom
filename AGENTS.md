@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Catalogue, prices, upgrade rules and WhatsApp messages live in src/lib/catalogue.ts; pages read from it so prices change in one place. Upgrade rules are tested in src/test/catalogue.test.ts.
+- Forms hand off to WhatsApp (wa.me prefilled) and store nothing; no backend is enabled. Say so honestly in the UI.
+- Chat assistant: src/lib/chat.functions.ts, Responses API with strict json_schema returning reply + lead fields; no persistence (owner chose fresh each visit). Custom lightweight widget instead of AI Elements to keep the bundle small.
+- Upgrades are display-only: never add selection controls or totals.

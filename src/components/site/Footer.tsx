@@ -1,0 +1,39 @@
+import { Link } from "@tanstack/react-router";
+import logo from "@/assets/vavavoom-pitbull-logo.png.asset.json";
+import { COMPANY, MSG, waLink } from "@/lib/catalogue";
+import { NAV } from "./Header";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-border bg-card">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
+        <div className="md:col-span-2">
+          <img src={logo.url} alt="VaVa Voom Cycles" loading="lazy" width={220} height={84} className="h-16 w-auto" />
+          <p className="mt-4 font-display text-2xl font-extrabold uppercase">Terrier — Never back down.</p>
+          <p className="mt-2 max-w-sm text-sm text-muted-foreground">Engineered by South African engineers. Built for what's next.</p>
+        </div>
+        <div>
+          <p className="eyebrow mb-3">Explore</p>
+          <ul className="space-y-2 text-sm">
+            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-primary">{n.label}</Link></li>)}
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow mb-3">Contact</p>
+          <ul className="space-y-2 text-sm">
+            <li>Factory: {COMPANY.factory}</li>
+            <li>Office: {COMPANY.office}</li>
+            <li><a href={`mailto:${COMPANY.email}`} className="hover:text-primary">{COMPANY.email}</a></li>
+            <li><a href={waLink(MSG.general)} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary">Chat on WhatsApp · {COMPANY.phone}</a></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-border">
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-4 text-xs text-muted-foreground">
+          <p>© {new Date().getFullYear()} VaVa Voom Cycles. Proudly South African.</p>
+          <p className="flex gap-4"><Link to="/privacy" className="hover:text-foreground">Privacy</Link><Link to="/terms" className="hover:text-foreground">Terms</Link></p>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,22 @@
+# VaVa Voom Cycles
+
+> Proudly South African bicycle company making the Terrier range (12" to 27.5"). Slogan: NEVER BACK DOWN. Factory in Randburg, office in Willowmore, Eastern Cape.
+
+Terrier bicycles come in nine wheel sizes, all available. Name decals, a Charcoal Black or Arctic White base colour and a custom accent colour are free. Optional upgrades are priced separately on each model page. Wholesale prices are not published; partners request a quotation. Contact: WhatsApp +27 72 287 7798 (https://wa.me/27722877798), voomcycles@gmail.com.
+
+## Pages
+
+- [Home](/): Brand overview, featured range and roadmap.
+- [Terrier range](/range): All nine sizes with base prices and availability.
+- [Terrier 27.5 flagship](/range/27-5): Flagship MTB with every upgrade included and a 1x12 drivetrain.
+- [Terrier 12](/range/12): First-bike model, base equipment and upgrade price list.
+- [About & engineering](/about): Factory, vision, mission and innovation roadmap.
+- [Wholesale & retail partners](/wholesale): Contact us for a quotation.
+- [Become an agent](/become-an-agent): Regional agent applications.
+- [Contact](/contact): WhatsApp, email and locations.
+
+## Optional
+
+- [Design Your Terrier](/design-your-terrier): Design studio, coming soon.
+- [Privacy policy](/privacy)
+- [Terms](/terms)

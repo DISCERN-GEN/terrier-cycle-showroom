@@ -1,14 +1,58 @@
-# Welcome to your Lovable project
+# Terrier Cycle Showroom
+
+Build the official brand website for VaVa Voom Cycles and the Terrier bicycle range ('NEVER BACK DOWN') according to the master build specification in the attached PDF (VaVa_Voom_Terrier_Lovable_Master_Prompt_v2.pdf) and the attached brand assets (Pitbull Logo, Bulldog Emblem, Showroom Display hero, Randburg workshop photo, Design Studio teaser, Terrier 29 and Auto-Shift blueprints, and 26\" and 27.5\" bike models; additional bike sizes 12\" through 24\" are being supplied immediately).
+
+Key requirements:
+1. Brand & Design:
+   - Charcoal black and Arctic white aesthetic, engineering-led, modern South African bicycle brand.
+   - Use the attached Pitbull Logo (header/footer) and Bulldog Emblem (badges/specs).
+   - Factory in Randburg, office in Willowmore, Eastern Cape.
+   - WhatsApp Business: +27 72 287 7798 (canonical link: https://wa.me/27722877798).
+
+2. Catalogue Range (all 9 confirmed sizes):
+   - 12\": R380 (Available)
+   - 14\": R520 (Available)
+   - 16\": R720 (Available)
+   - 18\": R920 (Available)
+   - 20\": R1,290 (Available)
+   - 22\": R1,490 (Available)
+   - 24\": R1,690 (Available)
+   - 26\": R1,890 (Available)
+   - 27.5\" (flagship): R3,250 (Available, includes double-crown fork, disc brakes, tyre upgrade, and 1x12 drivetrain standard).
+
+3. Pricing & Upgrade Rules:
+   - Base model equipment: standard frame and handlebars, basic front shock fork, standard medium-fat tyres, no disc brakes.
+   - Free personalisation (R0): customer name decals, Charcoal Black or Arctic White base colour, custom accent colour, arranged via WhatsApp design catalogue.
+   - Display-only paid upgrades price list: single-crown fork (R350 / R175 for 12\"-16\"), double-crown fork (R450 / R225 for 12\"-16\"), disc brakes (R300 / R150 for 12\"-16\"), hydraulic disc brakes ('Price on request'), tyre upgrade (R250 / R125 for 12\"-16\"), 28-speed for 26\" only (R350), full package (R750 / R375 for 12\"-16\").
+   - Upgrades are strictly display-only informational price lists (no shopping cart, configurator controls, or running totals).
+
+4. Pages & Routing:
+   - Homepage (/) featuring hero with Showroom Display asset, range cards, studio teaser, Randburg workshop story, engineering philosophy, and roadmap.
+   - Catalogue page (/range) with wheel-size filtering and status badges.
+   - Dedicated Product Detail Pages (/range/:size) with full specs, separated base model vs optional upgrades, and pre-filled WhatsApp enquiry CTA.
+   - Design Your Terrier Teaser (/design-your-terrier): Coming Soon teaser only (no interactive configurator or mockups), featuring the studio teaser graphic and WhatsApp design catalogue request.
+   - Wholesale & Retail Partners (/wholesale): No prices published, 'Contact us for a quotation', WhatsApp quotation button.
+   - Regional Agent Application (/become-an-agent): Honest application form with WhatsApp handoff.
+   - About & Engineering (/about): Factory background, engineering discipline, and innovation roadmap featuring the Terrier 29 and mechanical automatic gear-change blueprint assets.
+   - Contact (/contact) and Legal (/privacy, /terms).
+
+5. Lead-Capture AI Chat Assistant:
+   - Embed an in-app AI chat widget styled with VaVa Voom branding.
+   - Answers basic questions about the Terrier range, wheel sizes, base equipment, free personalisation, and confirmed pricing.
+   - Naturally collects the visitor's contact details (name, email/phone) and reason for visiting (sizing recommendation, custom build, wholesale, or agent inquiry).
+   - Provides a direct 'Continue on WhatsApp' handoff pre-filled with the captured details and enquiry context.
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://terrier-cycle-showroom.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/618bf7b9-d82c-481f-8142-dc75cd53b602).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +64,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS

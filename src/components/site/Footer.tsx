@@ -30,6 +30,7 @@ export function Footer() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-4 text-xs text-muted-foreground">
+          <p className="w-full">Retail prices in ZAR, subject to change. Products marked Coming Soon, Coming Next or In Development are not for sale. Product images are for illustration.</p>
           <p>© {new Date().getFullYear()} VaVa Voom Cycles. Proudly South African.</p>
           <p className="flex gap-4"><Link to="/privacy" className="hover:text-foreground">Privacy</Link><Link to="/terms" className="hover:text-foreground">Terms</Link></p>
         </div>

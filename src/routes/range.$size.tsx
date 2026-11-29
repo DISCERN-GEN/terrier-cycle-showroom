@@ -42,6 +42,7 @@ function ProductPage() {
             <div className="mt-6 border-t border-border pt-5">
               <p className="eyebrow">{p.flagship ? "Price — all upgrades included" : "Base model price"}</p>
               <p className="font-display text-5xl font-black">{formatRand(p.basePrice)}</p>
+              <p className="mt-1 text-xs text-muted-foreground">Retail price in South African Rand. Prices may change — confirm with us on WhatsApp before ordering. No orders are placed on this website.</p>
             </div>
             <WhatsAppButton message={MSG.product(p.size)} className="mt-6 w-full sm:w-fit">Enquire about the Terrier {p.size}</WhatsAppButton>
           </div>

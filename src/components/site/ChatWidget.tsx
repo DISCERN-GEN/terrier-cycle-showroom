@@ -89,6 +89,7 @@ export function ChatWidget() {
       <a href={waLink(waText)} target="_blank" rel="noopener noreferrer" className="mx-3 mb-2 flex items-center justify-center gap-2 border border-primary py-2 text-xs font-bold uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground">
         <MessageCircle className="size-4" aria-hidden /> Continue on WhatsApp
       </a>
+      <p className="px-3 pb-2 text-[0.68rem] leading-snug text-muted-foreground">AI replies can be wrong — confirm prices and details with us. Please don't share ID, bank or card details. Chats aren't saved. <a href="/privacy" className="underline">Privacy</a></p>
       <form onSubmit={(e) => { e.preventDefault(); void submit(); }} className="flex items-end gap-2 border-t border-border p-3">
         <textarea ref={inputRef} rows={1} value={input} maxLength={2000} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void submit(); } }} placeholder="Ask about sizes, prices, upgrades…" aria-label="Message" className="min-h-10 flex-1 resize-none border border-input bg-background px-3 py-2 text-sm outline-hidden focus:border-primary" />
         <button type="submit" disabled={busy || !input.trim()} aria-label="Send message" className="flex size-10 shrink-0 items-center justify-center bg-primary text-primary-foreground disabled:opacity-40"><Send className="size-4" /></button>

@@ -90,7 +90,7 @@ export function formatRand(n: number): string {
 }
 
 export const COMPANY = {
-  email: "vomcycles@gmail.com",
+  email: "voomcycles@gmail.com",
   phone: "+27 72 287 7798",
   factory: "Randburg, South Africa",
   office: "Willowmore, Eastern Cape",

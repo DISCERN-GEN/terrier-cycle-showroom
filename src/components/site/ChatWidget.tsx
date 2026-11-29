@@ -55,9 +55,14 @@ export function ChatWidget() {
 
   if (!open)
     return (
-      <button type="button" onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-50 flex items-center gap-2 bg-primary px-4 py-3 text-sm font-bold uppercase tracking-wider text-primary-foreground shadow-lg hover:bg-primary/85" aria-label="Open Terrier Assist chat">
-        <MessageCircle className="size-5" aria-hidden /> Ask Terrier Assist
-      </button>
+      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-center gap-4">
+        <a href={waLink("Hello VaVa Voom Cycles, I would like to enquire about your Terrier bicycle range.")} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" className="orb-3d flex size-14 items-center justify-center text-arctic [--orb:oklch(0.68_0.17_150)] [animation-delay:-1.6s]">
+          <svg viewBox="0 0 24 24" className="size-7 drop-shadow-[0_2px_2px_rgba(0,0,0,0.45)]" fill="currentColor" aria-hidden><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+        </a>
+        <button type="button" onClick={() => setOpen(true)} aria-label="Open Terrier Assist chat" title="Ask Terrier Assist" className="orb-3d flex size-16 items-center justify-center text-primary-foreground [--orb:var(--primary)]">
+          <MessageCircle className="size-8 drop-shadow-[0_2px_2px_rgba(0,0,0,0.35)]" strokeWidth={2.4} aria-hidden />
+        </button>
+      </div>
     );
 
   return (

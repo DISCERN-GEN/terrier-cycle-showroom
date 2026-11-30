@@ -12,7 +12,7 @@ function Agent() {
   return (
     <>
       <PageHero eyebrow="Regional agents" title="Represent VaVa Voom in your area.">We're looking for people who want to grow the Terrier brand in their region. Applying starts a conversation — it doesn't guarantee an agency agreement, exclusivity, commission or territory.</PageHero>
-      <section className="mx-auto max-w-4xl px-4 py-14">
+      <section className="site-container py-16 md:py-24"><div className="max-w-3xl">
         <HandoffForm
           intro="Hello VaVa Voom Cycles, I would like to apply to become a regional agent."
           submitLabel="Send application on WhatsApp"
@@ -28,7 +28,7 @@ function Agent() {
             { name: "opportunity", label: "Proposed opportunity", type: "textarea", required: true },
           ]}
         />
-      </section>
+      </div></section>
     </>
   );
 }

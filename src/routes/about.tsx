@@ -15,7 +15,7 @@ function About() {
   return (
     <>
       <PageHero eyebrow="About VaVa Voom · Engineering" title="Understated design. Serious engineering.">Purpose-driven engineering. Personal design. A bicycle that feels like yours.</PageHero>
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
+      <section className="site-container grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
         <img src={workshop.url} alt="The VaVa Voom factory floor in Randburg" fetchPriority="high" width={2048} height={1152} className="w-full border border-border" />
         <div>
           <p className="eyebrow">The factory</p>
@@ -24,27 +24,27 @@ function About() {
         </div>
       </section>
       <section id="engineering" className="border-y border-border bg-card">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-16 md:grid-cols-3">
+        <div className="site-container grid gap-10 py-16 md:grid-cols-3 md:py-24">
           {[
             ["Vision", "To establish VaVa Voom Cycles as an internationally competitive bicycle brand recognised for practical innovation, engineering excellence, quality, and forward-thinking bicycle technology."],
             ["Mission", "To design, develop, and deliver bicycles and cycling technologies that combine purpose-driven engineering, quality, accessibility, and continuous innovation — challenging conventional thinking where meaningful improvements can be made."],
             ["Engineering philosophy", "Good engineering should solve real problems and improve the experience. We focus on thoughtful design, practical development, testing, refinement, and purposeful innovation."],
-          ].map(([t, d]) => <div key={t} className="border border-border bg-background p-6"><p className="eyebrow">{t}</p><p className="mt-3 text-sm leading-relaxed">{d}</p></div>)}
+          ].map(([t, d]) => <div key={t} className="border-t border-border pt-6"><p className="eyebrow">{t}</p><p className="mt-5 text-sm leading-relaxed text-muted-foreground">{d}</p></div>)}
         </div>
       </section>
-      <section id="roadmap" className="mx-auto max-w-7xl px-4 py-16">
+      <section id="roadmap" className="site-container py-16 md:py-24">
         <p className="eyebrow">Innovation roadmap</p>
-        <h2 className="mt-2 text-4xl font-extrabold uppercase">Built for what's next.</h2>
-        <div className="mt-10 space-y-10">
-          <article className="grid items-center gap-8 lg:grid-cols-2">
+        <h2 className="mt-4 text-3xl font-extrabold uppercase md:text-4xl">Built for what's next.</h2>
+        <div className="mt-12 space-y-16">
+          <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <img src={t29.url} alt="Terrier 29 concept blueprint" loading="lazy" width={1365} height={768} className="w-full border border-border" />
             <div><StatusBadge status="Coming Next" /><h3 className="mt-3 text-2xl font-bold">Terrier 29</h3><p className="mt-2 text-muted-foreground">Our next model: a fully upgraded, performance-focused competition and professional MTB. It is not available to purchase yet, and specifications, prices and dates are still to be announced.</p></div>
           </article>
-          <article className="grid items-center gap-8 lg:grid-cols-2">
+          <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <img src={gear.url} alt="Mechanical automatic gear-change concept blueprint" loading="lazy" width={1376} height={768} className="w-full border border-border lg:order-2" />
             <div><StatusBadge status="In Development" /><h3 className="mt-3 text-2xl font-bold">Mechanical automatic gear-change</h3><p className="mt-2 text-muted-foreground">A project exploring automatic gear selection while keeping full rider override. The mechanism and drawings are confidential while development continues.</p></div>
           </article>
-          <article className="border border-border p-6"><StatusBadge status="Available" /><h3 className="mt-3 text-xl font-bold">1x12 drivetrain</h3><p className="mt-2 text-sm text-muted-foreground">A 12-speed (1x12) drivetrain is already standard on the Terrier 27.5. Further drivetrain development may be explored.</p></article>
+          <article className="border-t border-border pt-8"><StatusBadge status="Available" /><h3 className="mt-4 text-xl font-bold">1x12 drivetrain</h3><p className="mt-3 max-w-2xl text-sm text-muted-foreground">A 12-speed (1x12) drivetrain is already standard on the Terrier 27.5. Further drivetrain development may be explored.</p></article>
         </div>
       </section>
     </>

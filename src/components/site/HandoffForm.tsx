@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { MessageCircle } from "lucide-react";
 import { waLink } from "@/lib/catalogue";
+import { Button } from "@/components/ui/button";
 
 export type Field = { name: string; label: string; required?: boolean; type?: "text" | "email" | "tel" | "textarea" | "select"; options?: string[] };
 
@@ -27,13 +28,13 @@ export function HandoffForm({ fields, intro, submitLabel }: { fields: Field[]; i
     if (!consent) errs["consent"] = "Please confirm you agree to be contacted";
     setErrors(errs);
     if (Object.keys(errs).length) return;
-    const lines = fields.filter((f) => values[f.name]?.trim()).map((f) => `${f.label}: ${values[f.name]!.trim()}`);
+    const lines = fields.filter((f) => values[f.name]?.trim()).map((f) => `${f.label}: ${values[f.name]?.trim() ?? ""}`);
     window.open(waLink(`${intro}\n\n${lines.join("\n")}`), "_blank", "noopener,noreferrer");
   }
 
-  const cls = "mt-1 w-full border border-input bg-background px-3 py-2.5 outline-hidden focus:border-primary";
+  const cls = "mt-3 min-h-12 w-full rounded-sm border border-input bg-card/50 px-4 py-3 outline-hidden transition-colors focus:border-primary";
   return (
-    <form onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
       {fields.map((f) => (
         <div key={f.name} className={f.type === "textarea" ? "sm:col-span-2" : ""}>
           <label htmlFor={f.name} className="text-sm font-semibold">{f.label}{f.required ? " *" : " (optional)"}</label>
@@ -50,7 +51,7 @@ export function HandoffForm({ fields, intro, submitLabel }: { fields: Field[]; i
           {errors[f.name] && <p className="mt-1 text-sm text-destructive">{errors[f.name]}</p>}
         </div>
       ))}
-      <div className="sm:col-span-2">
+      <div className="border-t border-border pt-6 sm:col-span-2">
         <label className="flex gap-3 text-sm">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 accent-primary" />
           <span>I agree that VaVa Voom Cycles may contact me about this enquiry. See our <Link to="/privacy" className="underline">privacy policy</Link>.</span>
@@ -58,8 +59,8 @@ export function HandoffForm({ fields, intro, submitLabel }: { fields: Field[]; i
         {errors["consent"] && <p className="mt-1 text-sm text-destructive">{errors["consent"]}</p>}
       </div>
       <div className="sm:col-span-2">
-        <button type="submit" className="inline-flex items-center gap-2 bg-primary px-6 py-3 text-sm font-bold uppercase tracking-wider text-primary-foreground hover:bg-primary/85"><MessageCircle className="size-4" aria-hidden />{submitLabel}</button>
-        <p className="mt-3 text-xs text-muted-foreground">This form doesn't send anything by itself: it opens WhatsApp with your details filled in, and you press send there.</p>
+        <Button type="submit" className="h-auto min-h-12 max-w-full whitespace-normal rounded-sm px-6 py-3 text-sm font-bold"><MessageCircle aria-hidden />{submitLabel}</Button>
+        <p className="mt-4 max-w-xl text-xs leading-relaxed text-muted-foreground">This form doesn't send anything by itself: it opens WhatsApp with your details filled in, and you press send there.</p>
       </div>
     </form>
   );

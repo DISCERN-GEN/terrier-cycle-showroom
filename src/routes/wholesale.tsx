@@ -14,10 +14,10 @@ function Wholesale() {
   return (
     <>
       <PageHero eyebrow="Wholesale & retail partners" title="Contact us for a quotation.">We work with bicycle shops, resellers and retail partners. Wholesale pricing is quoted individually — the retail prices on this site are not wholesale prices.</PageHero>
-      <section className="mx-auto max-w-4xl px-4 py-14">
+      <section className="site-container py-16 md:py-24"><div className="max-w-3xl">
         <WhatsAppButton message={MSG.wholesale}>Request a wholesale quotation</WhatsAppButton>
-        <h2 className="mt-14 text-2xl font-extrabold uppercase">Or send your business details</h2>
-        <div className="mt-6">
+        <h2 className="mt-16 border-t border-border pt-10 text-2xl font-extrabold uppercase">Or send your business details</h2>
+        <div className="mt-10">
           <HandoffForm
             intro="Hello VaVa Voom Cycles, I am interested in becoming a wholesale customer or retail partner. Please contact me with a quotation."
             submitLabel="Send wholesale enquiry on WhatsApp"
@@ -35,7 +35,7 @@ function Wholesale() {
             ]}
           />
         </div>
-      </section>
+      </div></section>
     </>
   );
 }

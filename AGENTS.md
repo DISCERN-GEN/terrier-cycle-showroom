@@ -35,3 +35,4 @@ use the editor.
 - Chat assistant: src/lib/chat.functions.ts, Responses API with strict json_schema returning reply + lead fields; no persistence (owner chose fresh each visit). Custom lightweight widget instead of AI Elements to keep the bundle small.
 - Upgrades are display-only: never add selection controls or totals.
 - Security headers are added in src/server.ts; the public chat server fn is capped by zod limits and a best-effort per-IP limiter (src/lib/rate-limit.server.ts) because it spends AI credits.
+- Use the shared site-container utility for full-width content gutters and width; consistent page alignment keeps layouts calm across screen sizes.

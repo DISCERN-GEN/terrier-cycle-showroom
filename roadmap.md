@@ -1,2 +1,4 @@
 - [x] Build VaVa Voom site per PDF spec
 - [x] Match 12"-24" bike photos to their catalogue cards and detail pages
+- [x] Polish spacing, typography and page layouts without changing features or WhatsApp handoffs
+- [x] Verify desktop/mobile pages, catalogue navigation and WhatsApp links

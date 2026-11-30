@@ -6,21 +6,21 @@ import { NAV } from "./Header";
 export function Footer() {
   return (
     <footer className="border-t border-border bg-card">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-4">
-        <div className="md:col-span-2">
+      <div className="site-container grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] md:py-20">
+        <div className="md:col-span-2 lg:col-span-1">
           <img src={logo.url} alt="VaVa Voom Cycles" loading="lazy" width={220} height={84} className="h-16 w-auto" />
           <p className="mt-4 font-display text-2xl font-extrabold uppercase">Terrier — Never back down.</p>
           <p className="mt-2 max-w-sm text-sm text-muted-foreground">Engineered by South African engineers. Built for what's next.</p>
         </div>
         <div>
           <p className="eyebrow mb-3">Explore</p>
-          <ul className="space-y-2 text-sm">
+          <ul className="space-y-3 text-sm text-muted-foreground">
             {NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-primary">{n.label}</Link></li>)}
           </ul>
         </div>
         <div>
           <p className="eyebrow mb-3">Contact</p>
-          <ul className="space-y-2 text-sm">
+          <ul className="space-y-3 text-sm text-muted-foreground [&_a]:break-words">
             <li>Factory: {COMPANY.factory}</li>
             <li>Office: {COMPANY.office}</li>
             <li><a href={`mailto:${COMPANY.email}`} className="hover:text-primary">{COMPANY.email}</a></li>
@@ -29,8 +29,8 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-4 text-xs text-muted-foreground">
-          <p className="w-full">Retail prices in ZAR, subject to change. Products marked Coming Soon, Coming Next or In Development are not for sale. Product images are for illustration.</p>
+        <div className="site-container flex flex-wrap justify-between gap-x-6 gap-y-5 py-8 pb-32 text-xs leading-relaxed text-muted-foreground sm:pb-8">
+          <p className="w-full max-w-4xl">Retail prices in ZAR, subject to change. Products marked Coming Soon, Coming Next or In Development are not for sale. Product images are for illustration.</p>
           <p>© {new Date().getFullYear()} VaVa Voom Cycles. Proudly South African.</p>
           <p className="flex gap-4"><Link to="/privacy" className="hover:text-foreground">Privacy</Link><Link to="/terms" className="hover:text-foreground">Terms</Link></p>
         </div>

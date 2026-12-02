@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 type Msg = { role: "user" | "assistant"; content: string };
 type Lead = { name: string; contact: string; reason: string; size: string };
 
-const GREETING: Msg = { role: "assistant", content: "Hi, I'm **Terrier Assist**. Ask me about sizes, base equipment, free personalisation or prices. Who am I chatting with?" };
+const GREETING: Msg = { role: "assistant", content: "Hi, I'm **Terrier Assist**. Ask me about the Terrier range, the new 29-inch performance MTB, sizing or personalisation. Who am I chatting with?" };
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);

@@ -34,7 +34,7 @@ describe("product discovery", () => {
         expect(equipment).toContain("Training wheels");
         expect(equipment).not.toContain("Basic front shock fork");
       } else if (product.flagship) {
-        expect(equipment).toContain("Full-suspension competition MTB frame with rear shock");
+        expect(equipment).toContain("29-inspired hardtail MTB frame with rigid rear triangle");
         expect(equipment).toContain("1x12 (12-speed) drivetrain");
       } else {
         expect(equipment).toContain("3×7 (21-speed) drivetrain");

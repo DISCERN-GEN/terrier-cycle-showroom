@@ -65,9 +65,9 @@ function ProductPage() {
               src={p.image}
               alt={`${p.name} bicycle illustration`}
               fetchPriority="high"
-              width={1200}
-              height={800}
-              className="aspect-[3/2] w-full object-contain"
+              width={1448}
+              height={1086}
+              className="aspect-[4/3] w-full object-contain"
             />
           </div>
           <div className="rounded-3xl border border-border bg-card/90 p-5 sm:p-7">

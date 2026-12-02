@@ -10,25 +10,18 @@ export function ProductCard({ p }: { p: Product }) {
       <Link
         to="/range/$size"
         params={{ size: p.slug }}
-        className="relative block aspect-[3/2] overflow-hidden bg-arctic"
+        className="relative block aspect-[4/3] overflow-hidden bg-arctic"
         aria-label={`View ${p.name} bicycle`}
       >
         <img
           src={p.image}
           alt={`${p.name} bicycle illustration`}
           loading="lazy"
-          width={600}
-          height={400}
-          className="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
+          width={1448}
+          height={1086}
+          className="h-full w-full object-contain"
         />
-        <span className="absolute left-3 top-3 rounded-full bg-primary px-3.5 py-1 font-display text-base font-black text-primary-foreground">
-          {p.size}
-        </span>
-        {p.flagship && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-background px-3 py-1 text-xs font-bold text-foreground">
-            Flagship
-          </span>
-        )}
+
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">

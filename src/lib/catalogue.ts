@@ -1,12 +1,12 @@
-import t12 from "@/assets/terrier-12.png.asset.json";
-import t14 from "@/assets/terrier-14.png.asset.json";
-import t16 from "@/assets/terrier-16.png.asset.json";
-import t18 from "@/assets/terrier-18.png.asset.json";
-import t20 from "@/assets/terrier-20.png.asset.json";
-import t22 from "@/assets/terrier-22.webp.asset.json";
-import t24 from "@/assets/terrier-24.webp.asset.json";
-import t26 from "@/assets/terrier-26.webp.asset.json";
-import t275 from "@/assets/terrier-27-5.webp.asset.json";
+import t12 from "@/assets/december-terrier-12.webp.asset.json";
+import t14 from "@/assets/december-terrier-14.webp.asset.json";
+import t16 from "@/assets/december-terrier-16.webp.asset.json";
+import t18 from "@/assets/december-terrier-18.webp.asset.json";
+import t20 from "@/assets/december-terrier-20.webp.asset.json";
+import t22 from "@/assets/december-terrier-22.webp.asset.json";
+import t24 from "@/assets/december-terrier-24.webp.asset.json";
+import t26 from "@/assets/december-terrier-26.webp.asset.json";
+import t275 from "@/assets/december-terrier-27-5.webp.asset.json";
 
 export type ProductStatus = "Available" | "Coming Soon" | "In Development" | "Not Currently Listed";
 
@@ -32,7 +32,7 @@ const HARDTAIL_EQUIPMENT = [
   "No disc brakes",
 ];
 const FLAGSHIP_EQUIPMENT = [
-  "Full-suspension competition MTB frame with rear shock",
+  "29-inspired hardtail MTB frame with rigid rear triangle",
   "Advanced double-crown fork with shocks",
   "Disc brakes",
   "Tyre upgrade",
@@ -151,9 +151,9 @@ export const products: Product[] = [
     basePrice: 3250,
     image: t275.url,
     flagship: true,
-    stage: "Flagship MTB",
+    stage: "Trail performance",
     description:
-      "Full-suspension competition MTB with a double-crown fork, disc brakes and 1×12 gearing.",
+      "Trail-performance hardtail MTB with a double-crown fork, disc brakes and 1×12 gearing.",
   },
 ];
 

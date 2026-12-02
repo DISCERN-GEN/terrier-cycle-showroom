@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import hero from "@/assets/showroom-display.png.asset.json";
+import hero from "@/assets/december-terrier-29-hero.webp.asset.json";
 import workshop from "@/assets/randburg-workshop.jpg.asset.json";
 import gear from "@/assets/roadmap-auto-shift.jpg.asset.json";
 import teaser from "@/assets/studio-configurator-teaser.png.asset.json";
@@ -29,14 +29,13 @@ function Index() {
       <section className="relative isolate overflow-hidden border-b border-border">
         <img
           src={hero.url}
-          alt="VaVa Voom Cycles showroom"
+          alt="Terrier 29 full-suspension mountain bike design visualisation in Arctic White and Charcoal Black"
           fetchPriority="high"
           width={1672}
-          height={941}
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          height={760}
+          className="block h-auto w-full object-contain"
         />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-background/95 via-background/78 to-background/35" />
-        <div className="site-container grid min-h-[min(760px,82svh)] items-center gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] md:py-24">
+        <div className="site-container grid items-center gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] md:py-24">
           <div className="max-w-3xl">
             <p className="eyebrow text-primary">VaVa Voom Cycles · Terrier Performance</p>
             <p className="mt-5 inline-flex items-center gap-2 border border-primary/60 bg-background/70 px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-widest text-primary">

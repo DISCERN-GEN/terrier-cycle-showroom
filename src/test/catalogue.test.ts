@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getProduct, upgradesFor, waLink, MSG } from "@/lib/catalogue";
+import { baseEquipment, getProduct, upgradesFor, waLink, MSG } from "@/lib/catalogue";
 
 const price = (slug: string, name: string) => upgradesFor(getProduct(slug)!).find((u) => u.name === name)?.price;
 
@@ -26,5 +26,17 @@ describe("upgrade pricing", () => {
   it("product WhatsApp message names the size", () => {
     expect(decodeURIComponent(waLink(MSG.product('26"')))).toContain('Terrier 26"');
     expect(waLink("x")).toMatch(/^https:\/\/wa\.me\/27722877798\?text=/);
+  });
+});
+
+
+describe("revised 27.5 equipment", () => {
+  it("uses the supplied hardtail frame while retaining included flagship upgrades", () => {
+    const product = getProduct("27-5");
+    if (!product) throw new Error("Missing 27.5 model");
+    expect(baseEquipment(product)).toContain("29-inspired hardtail MTB frame with rigid rear triangle");
+    expect(baseEquipment(product)).toContain("1x12 (12-speed) drivetrain");
+    expect(product.basePrice).toBe(3250);
+    expect(upgradesFor(product)).toEqual([]);
   });
 });

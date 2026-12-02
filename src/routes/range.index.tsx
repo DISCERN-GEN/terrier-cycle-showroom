@@ -17,7 +17,7 @@ export const Route = createFileRoute("/range/")({
     pageHead(
       "/range",
       "Terrier Bicycle Catalogue | 12″ to 27.5″ | VaVa Voom Cycles",
-      "Compare nine Terrier bicycles in South Africa, from kids’ BMX bikes with training wheels to hardtails and the 27.5-inch full-suspension competition MTB.",
+      "Compare nine Terrier bicycles in South Africa, from kids’ BMX bikes with training wheels to hardtails and the 27.5-inch trail-performance MTB.",
       hero.url,
     ),
   component: RangePage,
@@ -33,8 +33,8 @@ function RangePage() {
   return (
     <>
       <PageHero eyebrow="Terrier catalogue" title="The Terrier range.">
-        Nine wheel sizes, from kids’ BMX bikes with training wheels to the 27.5″ full-suspension
-        competition MTB. Compare retail prices, specs and upgrade options.
+        Nine wheel sizes, from kids’ BMX bikes with training wheels to the 27.5″ trail-performance
+        hardtail MTB. Compare retail prices, specs and upgrade options.
       </PageHero>
       <section className="site-container py-8 md:py-12" aria-labelledby="catalogue-models">
         <div className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-primary/25 bg-primary/5 p-4 sm:p-6">

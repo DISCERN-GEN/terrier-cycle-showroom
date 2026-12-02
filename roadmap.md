@@ -2,3 +2,5 @@
 - [x] Match 12"-24" bike photos to their catalogue cards and detail pages
 - [x] Polish spacing, typography and page layouts without changing features or WhatsApp handoffs
 - [x] Verify desktop/mobile pages, catalogue navigation and WhatsApp links
+- [x] Install supplied December catalogue posters and Terrier 29 imagery
+- [x] Verify all nine image matches, prices, page layouts and WhatsApp handoffs

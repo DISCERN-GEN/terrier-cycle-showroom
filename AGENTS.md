@@ -36,3 +36,5 @@ use the editor.
 - Upgrades are display-only: never add selection controls or totals.
 - Security headers are added in src/server.ts; the public chat server fn is capped by zod limits and a best-effort per-IP limiter (src/lib/rate-limit.server.ts) because it spends AI credits.
 - Use the shared site-container utility for full-width content gutters and width; consistent page alignment keeps layouts calm across screen sizes.
+
+- Store replacement catalogue media as fresh Lovable asset pointers and retain previous pointers; existing deployments must keep their images.

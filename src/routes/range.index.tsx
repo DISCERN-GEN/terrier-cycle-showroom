@@ -1,34 +1,85 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { products } from "@/lib/catalogue";
-import { pageMeta } from "@/lib/seo";
+import { Ruler } from "lucide-react";
+import hero from "@/assets/showroom-display.png.asset.json";
+import { getProduct, products } from "@/lib/catalogue";
+import { pageHead } from "@/lib/seo";
 import { ProductCard } from "@/components/site/ProductCard";
+import { AskForFitButton } from "@/components/site/ChatWidget";
 import { PageHero } from "@/components/site/PageHero";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/range/")({
-  validateSearch: (s: Record<string, unknown>): { size?: string } => (typeof s["size"] === "string" ? { size: s["size"] } : {}),
-  head: () => ({ meta: pageMeta("Terrier Range — VaVa Voom Cycles", "All nine Terrier sizes from 12\" to the 27.5\" flagship, with base prices and availability.") }),
+  validateSearch: (search: Record<string, unknown>): { size?: string } => {
+    const product = typeof search["size"] === "string" ? getProduct(search["size"]) : undefined;
+    return product ? { size: product.slug } : {};
+  },
+  head: () =>
+    pageHead(
+      "/range",
+      "Terrier Bicycle Catalogue | 12″ to 27.5″ | VaVa Voom Cycles",
+      "Compare nine Terrier bicycles in South Africa, from kids’ BMX bikes with training wheels to hardtails and the 27.5-inch full-suspension competition MTB.",
+      hero.url,
+    ),
   component: RangePage,
 });
 
 function RangePage() {
   const { size } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const list = size ? products.filter((p) => p.slug === size) : products;
-  const chip = (active: boolean) => cn("h-11 min-w-14 rounded-sm border px-4 font-mono text-xs uppercase", active ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90" : "border-border hover:border-foreground");
+  const selected = size ? getProduct(size) : undefined;
+  const list = selected ? [selected] : products;
+  const options = [{ slug: "", size: "All sizes" }, ...products];
+
   return (
     <>
-      <PageHero eyebrow="Terrier catalogue" title="The Terrier range.">Nine wheel sizes, one attitude. Every Terrier can be personalised with your name and colours at no extra cost.</PageHero>
-      <section className="site-container py-12 md:py-16">
-        <div role="group" aria-label="Filter by wheel size" className="mb-10 flex flex-wrap gap-3 border-b border-border pb-8">
-          <Button variant="ghost" type="button" aria-pressed={!size} className={chip(!size)} onClick={() => void navigate({ search: {} })}>All sizes</Button>
-          {products.map((p) => (
-            <Button variant="ghost" key={p.slug} type="button" aria-pressed={size === p.slug} className={chip(size === p.slug)} onClick={() => void navigate({ search: { size: p.slug } })}>{p.size}</Button>
+      <PageHero eyebrow="Terrier catalogue" title="The Terrier range.">
+        Nine wheel sizes, from kids’ BMX bikes with training wheels to the 27.5″ full-suspension
+        competition MTB. Compare retail prices, specs and upgrade options.
+      </PageHero>
+      <section className="site-container py-8 md:py-12" aria-labelledby="catalogue-models">
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-primary/25 bg-primary/5 p-4 sm:p-6">
+          <div className="flex items-start gap-3">
+            <Ruler aria-hidden className="mt-1 size-5 shrink-0 text-primary" />
+            <div>
+              <p className="font-display text-lg font-bold">
+                Between sizes or shopping on a budget?
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Compare plausible fits and check what a smaller bike would mean for room to grow.
+              </p>
+            </div>
+          </div>
+          <AskForFitButton />
+        </div>
+        <div
+          role="group"
+          aria-label="Filter by wheel size"
+          className="mb-6 flex flex-wrap gap-2 border-b pb-6"
+        >
+          {options.map((option) => {
+            const active = (selected?.slug ?? "") === option.slug;
+            return (
+              <Button
+                key={option.slug}
+                type="button"
+                variant={active ? "default" : "outline"}
+                aria-pressed={active}
+                className="h-11 min-w-13 rounded-full px-4 font-mono text-xs"
+                onClick={() => void navigate({ search: option.slug ? { size: option.slug } : {} })}
+              >
+                {option.size}
+              </Button>
+            );
+          })}
+        </div>
+        <h2 id="catalogue-models" className="mb-5 text-xl font-bold" aria-live="polite">
+          {selected ? `${selected.size} Terrier` : "All nine Terrier models"}
+        </h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {list.map((p) => (
+            <ProductCard key={p.slug} p={p} />
           ))}
         </div>
-        <p className="eyebrow mb-6">{list.length} model{list.length === 1 ? "" : "s"} · all available</p>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
       </section>
     </>
   );

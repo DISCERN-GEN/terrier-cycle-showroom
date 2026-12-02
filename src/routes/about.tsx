@@ -2,12 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import workshop from "@/assets/randburg-workshop.jpg.asset.json";
 import t29 from "@/assets/roadmap-terrier-29.jpg.asset.json";
 import gear from "@/assets/roadmap-auto-shift.jpg.asset.json";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 import { PageHero } from "@/components/site/PageHero";
 import { StatusBadge } from "@/components/site/StatusBadge";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: pageMeta("About & Engineering — VaVa Voom Cycles", "A proudly South African bicycle company: Randburg factory, engineering philosophy and innovation roadmap.") }),
+  head: () => pageHead("/about", "About & Engineering — VaVa Voom Cycles", "A proudly South African bicycle company: Randburg factory, engineering philosophy and innovation roadmap."),
   component: About,
 });
 

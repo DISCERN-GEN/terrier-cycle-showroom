@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { COMPANY, MSG } from "@/lib/catalogue";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 import { PageHero } from "@/components/site/PageHero";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({ meta: pageMeta("Contact — VaVa Voom Cycles", "Chat to VaVa Voom Cycles on WhatsApp, email us, or find our Randburg factory and Willowmore office.") }),
+  head: () => pageHead("/contact", "Contact — VaVa Voom Cycles", "Chat to VaVa Voom Cycles on WhatsApp, email us, or find our Randburg factory and Willowmore office."),
   component: () => (
     <>
       <PageHero eyebrow="Contact" title="Let's talk bikes.">The fastest way to reach us is WhatsApp.</PageHero>

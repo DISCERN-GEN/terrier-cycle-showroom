@@ -21,7 +21,7 @@ Key requirements:
    - 27.5\" (flagship): R3,250 (Available, includes double-crown fork, disc brakes, tyre upgrade, and 1x12 drivetrain standard).
 
 3. Pricing & Upgrade Rules:
-   - Base model equipment: standard frame and handlebars, basic front shock fork, standard medium-fat tyres, no disc brakes.
+   - Base model equipment: 12–16 inch kids’ BMX bikes have training wheels. The 18–26 inch hardtails have front suspension, medium-fat tyres, a sloping top tube, a thicker down tube and 21-speed (3×7) gearing. The 27.5-inch flagship is a full-suspension competition MTB.
    - Free personalisation (R0): customer name decals, Charcoal Black or Arctic White base colour, custom accent colour, arranged via WhatsApp design catalogue.
    - Display-only paid upgrades price list: single-crown fork (R350 / R175 for 12\"-16\"), double-crown fork (R450 / R225 for 12\"-16\"), disc brakes (R300 / R150 for 12\"-16\"), hydraulic disc brakes ('Price on request'), tyre upgrade (R250 / R125 for 12\"-16\"), 28-speed for 26\" only (R350), full package (R750 / R375 for 12\"-16\").
    - Upgrades are strictly display-only informational price lists (no shopping cart, configurator controls, or running totals).

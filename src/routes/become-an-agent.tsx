@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 import { PageHero } from "@/components/site/PageHero";
 import { HandoffForm, PROVINCES } from "@/components/site/HandoffForm";
 
 export const Route = createFileRoute("/become-an-agent")({
-  head: () => ({ meta: pageMeta("Become a Regional Agent — VaVa Voom Cycles", "Apply to represent VaVa Voom Cycles and the Terrier range in your area.") }),
+  head: () => pageHead("/become-an-agent", "Become a Regional Agent — VaVa Voom Cycles", "Apply to represent VaVa Voom Cycles and the Terrier range in your area."),
   component: Agent,
 });
 

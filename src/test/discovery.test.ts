@@ -1,0 +1,38 @@
+import { describe, expect, it } from "vitest";
+import { baseEquipment, products } from "@/lib/catalogue";
+import { crawlerSummary, productHead, productUrl, sitemapXml } from "@/lib/seo";
+
+describe("product discovery", () => {
+  it.each(products)("publishes one URL for $name across discovery and sharing", (product) => {
+    const url = productUrl(product);
+    const head = productHead(product);
+    expect(head.links).toContainEqual({ rel: "canonical", href: url });
+    expect(head.meta).toContainEqual({ property: "og:url", content: url });
+    const script = head.scripts[0]!;
+    expect(script.type).toBe("application/ld+json");
+    expect(JSON.parse(script.children)).toMatchObject({
+      "@type": "Product",
+      url,
+      image: expect.stringMatching(/^https:\/\//),
+      offers: { url, price: product.basePrice, priceCurrency: "ZAR" },
+    });
+    expect(sitemapXml()).toContain(`<loc>${url}</loc>`);
+    expect(crawlerSummary()).toContain(`(${url})`);
+  });
+
+  it("publishes base equipment for the correct wheel-size group", () => {
+    for (const product of products) {
+      const equipment = baseEquipment(product);
+      if (product.wheel <= 16) {
+        expect(equipment).toContain("Training wheels");
+        expect(equipment).not.toContain("Basic front shock fork");
+      } else if (product.flagship) {
+        expect(equipment).toContain("Full-suspension competition MTB frame with rear shock");
+        expect(equipment).toContain("1x12 (12-speed) drivetrain");
+      } else {
+        expect(equipment).toContain("3×7 (21-speed) drivetrain");
+        expect(equipment).not.toContain("Training wheels");
+      }
+    }
+  });
+});

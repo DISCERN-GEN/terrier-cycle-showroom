@@ -30,3 +30,5 @@ Allow: /
 
 User-agent: Google-Extended
 Allow: /
+
+Sitemap: https://terrier-cycle-showroom.lovable.app/sitemap.xml

@@ -1,22 +1,35 @@
 # VaVa Voom Cycles
 
-> Proudly South African bicycle company making the Terrier range (12" to 27.5"). Slogan: NEVER BACK DOWN. Factory in Randburg, office in Willowmore, Eastern Cape.
+> Proudly South African bicycle company making the Terrier range. Slogan: NEVER BACK DOWN. Factory in Randburg, office in Willowmore, Eastern Cape.
 
-Terrier bicycles come in nine wheel sizes, all available. Name decals, a Charcoal Black or Arctic White base colour and a custom accent colour are free. Optional upgrades are priced separately on each model page. Wholesale prices are not published; partners request a quotation. Contact: WhatsApp +27 72 287 7798 (https://wa.me/27722877798), voomcycles@gmail.com.
+VaVa Voom Cycles produces the Terrier youth range in nine wheel sizes from 12" to 27.5", with published retail prices. The Terrier 29 Performance MTB is a separate 29-inch full-suspension performance platform. Its first production-ready unit has completed the reported testing and quality-control milestone. No retail price or commercial availability details have been published for the Terrier 29; enquire directly.
+
+## Terrier 29 Performance MTB
+
+- [Terrier 29 Performance MTB](/terrier-29): Production-ready milestone, engineering approach, confirmed specifications and testing summary.
+- Specification: hydroformed aluminium frame and chassis; white powder-coated finish; red sprayed PVC decals; carbon-fibre rims and handlebar; full suspension; electronic shifting; compact lithium battery pack; dedicated charging port; complete bicycle weight 11.6 kg.
+- Frame development combined thousands of simulations across conditions and scenarios with physical stress testing of a thin-shell hollow frame. Internal honeycomb reinforcement was applied selectively at identified critical areas.
+- The first production-ready unit completed two 500 km return-trip cycles (1,000 km accumulated, based on the reported cycles).
+- No retail price, stock quantity, delivery time, warranty, independent certification or competition approval has been supplied. Confirm pricing, availability and ordering details directly with VaVa Voom Cycles.
+- Automatic gear-change technology remains in development; the mechanism and drawings are confidential.
+
+## Established Terrier youth range
+
+Nine sizes and published retail base prices in ZAR: 12" R380, 14" R520, 16" R720, 18" R920, 20" R1,290, 22" R1,490, 24" R1,690, 26" R1,890, 27.5" R3,250.
+Name decals, a Charcoal Black or Arctic White base colour and a custom accent colour are free on youth-range models. Optional upgrades are priced separately on each model page. Wholesale prices are not published; partners request a quotation.
 
 ## Pages
 
-- [Home](/): Brand overview, featured range and roadmap.
-- [Terrier range](/range): All nine sizes with base prices and availability.
-- [Terrier 27.5 flagship](/range/27-5): Flagship MTB with every upgrade included and a 1x12 drivetrain.
+- [Home](/): Terrier 29 performance feature and catalogue carousel.
+- [Terrier range](/range): All nine youth-range sizes with base prices and availability.
+- [Terrier 27.5 flagship](/range/27-5): Youth-range flagship with every listed upgrade included and a 1x12 drivetrain.
 - [Terrier 12](/range/12): First-bike model, base equipment and upgrade price list.
-- [About & engineering](/about): Factory, vision, mission and innovation roadmap.
+- [About & engineering](/about): Factory, vision, mission, Terrier 29 engineering and innovation roadmap.
 - [Wholesale & retail partners](/wholesale): Contact us for a quotation.
 - [Become an agent](/become-an-agent): Regional agent applications.
 - [Contact](/contact): WhatsApp, email and locations.
-
-## Optional
-
 - [Design Your Terrier](/design-your-terrier): Design studio, coming soon.
-- [Privacy policy](/privacy)
-- [Terms](/terms)
+
+## Contact
+
+WhatsApp +27 72 287 7798 (https://wa.me/27722877798), voomcycles@gmail.com.

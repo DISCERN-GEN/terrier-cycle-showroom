@@ -6,6 +6,7 @@ import { MSG, waLink } from "@/lib/catalogue";
 import { Button } from "@/components/ui/button";
 
 export const NAV = [
+  { to: "/terrier-29", label: "Terrier 29 Performance" },
   { to: "/range", label: "Terrier Range" },
   { to: "/design-your-terrier", label: "Design (Soon)" },
   { to: "/about", label: "Engineering & About" },
@@ -22,7 +23,7 @@ export function Header() {
         <Link to="/" className="shrink-0" aria-label="VaVa Voom Cycles home">
           <img src={logo.url} alt="VaVa Voom Cycles" width={130} height={50} className="h-12 w-auto md:h-14" />
         </Link>
-        <nav className="hidden items-center gap-5 xl:flex" aria-label="Main">
+        <nav className="hidden items-center gap-4 xl:flex" aria-label="Main">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className="py-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground" activeProps={{ className: "text-primary" }}>{n.label}</Link>
           ))}

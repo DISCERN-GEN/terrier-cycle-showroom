@@ -38,7 +38,7 @@ function About() {
       <section id="engineering" className="site-container grid gap-12 py-16 md:py-24 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <p className="eyebrow">Engineering milestone</p>
-          <StatusBadge status="Available" />
+          <p className="inline-flex border border-primary/60 px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-widest text-primary">Production-ready milestone · QC completed</p>
           <h2 className="mt-4 text-3xl font-extrabold uppercase md:text-4xl">Terrier 29 Performance MTB.</h2>
           <p className="mt-4 text-muted-foreground">The first production-ready 29-inch performance MTB has completed its reported testing and quality-control milestone.</p>
           <Link to="/terrier-29" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary">Explore the Terrier 29 <span aria-hidden>→</span></Link>

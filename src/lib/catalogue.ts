@@ -12,7 +12,7 @@ export type ProductStatus = "Available" | "Coming Soon" | "In Development" | "No
 
 export interface Product {
   slug: string;
-  size: string; // display, e.g. 27.5"
+  size: string;
   wheel: number;
   name: string;
   status: ProductStatus;
@@ -46,7 +46,7 @@ export const products: Product[] = [
   { slug: "22", size: '22"', wheel: 22, name: "Terrier 22", status: "Available", basePrice: 1490, image: t22.url, flagship: false, stage: "Stepping up", description: "A step up in size and capability on the way toward the larger Terrier platforms." },
   { slug: "24", size: '24"', wheel: 24, name: "Terrier 24", status: "Available", basePrice: 1690, image: t24.url, flagship: false, stage: "Progressing riders", description: "A larger platform for progressing riders who are ready for more bike." },
   { slug: "26", size: '26"', wheel: 26, name: "Terrier 26", status: "Available", basePrice: 1890, image: t26.url, flagship: false, stage: "Larger platform", description: "The transition to a larger bicycle platform, and the only Terrier offered with the optional 28-speed." },
-  { slug: "27-5", size: '27.5"', wheel: 27.5, name: "Terrier 27.5", status: "Available", basePrice: 3250, image: t275.url, flagship: true, stage: "Flagship MTB", description: "The flagship of the Terrier range, written for MTB enthusiasts. Every upgrade comes standard, with a 1x12 (12-speed) drivetrain." },
+  { slug: "27-5", size: '27.5"', wheel: 27.5, name: "Terrier 27.5", status: "Available", basePrice: 3250, image: t275.url, flagship: true, stage: "Flagship MTB", description: "The flagship of the established youth range, written for MTB enthusiasts. Every upgrade comes standard, with a 1x12 (12-speed) drivetrain." },
 ];
 
 export function getProduct(slug: string): Product | undefined {
@@ -59,7 +59,6 @@ export function baseEquipment(p: Product): string[] {
 
 export interface UpgradeLine {
   name: string;
-  /** null = price on request */
   price: number | null;
   note?: string;
 }
@@ -103,6 +102,7 @@ export function waLink(message: string): string {
 export const MSG = {
   general: "Hello VaVa Voom Cycles, I would like to enquire about your Terrier bicycle range.",
   product: (size: string) => `Hello VaVa Voom Cycles, I am interested in the Terrier ${size}. Please provide pricing, upgrade options and availability.`,
+  performance29: "Hello VaVa Voom Cycles, I would like to enquire about the Terrier 29 Performance MTB. Please share current pricing, availability and ordering details.",
   designCatalogue: "Hello VaVa Voom Cycles, I would like to design and personalise my Terrier bicycle. Please send me your design catalogue.",
   studio: "Hello VaVa Voom Cycles, I would like to be notified when the Design Your Terrier studio launches.",
   wholesale: "Hello VaVa Voom Cycles, I am interested in becoming a wholesale customer or retail partner. Please contact me with a quotation.",

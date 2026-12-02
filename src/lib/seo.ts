@@ -12,6 +12,7 @@ export function productUrl(product: Product) {
 
 const publicPages = [
   ["/", "Home"],
+  ["/terrier-29", "Terrier 29 Performance MTB"],
   ["/range", "Terrier bicycle catalogue"],
   ["/about", "About and engineering"],
   ["/design-your-terrier", "Design Your Terrier"],
@@ -45,6 +46,10 @@ export function crawlerSummary() {
       (p) =>
         `- [${p.name}, ${p.size}](${productUrl(p)}): ${formatRand(p.basePrice)} · ${p.status}. ${p.description}`,
     ),
+    "",
+    "## Terrier 29 Performance MTB",
+    "",
+    `- [Terrier 29 Performance MTB](${siteUrl("/terrier-29")}): Full suspension, hydroformed aluminium, carbon-fibre rims and handlebar, electronic shifting and a complete weight of 11.6 kg. VaVa Voom Cycles reports that its first production-ready unit completed testing and quality control. Enquire directly for pricing, availability and ordering details.`,
     "",
     "## Site pages",
     "",

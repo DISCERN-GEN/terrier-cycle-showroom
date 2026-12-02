@@ -6,6 +6,7 @@ import { MSG, waLink } from "@/lib/catalogue";
 import { Button } from "@/components/ui/button";
 
 export const NAV = [
+  { to: "/terrier-29", label: "Terrier 29 Performance" },
   { to: "/range", label: "Terrier Range" },
   { to: "/design-your-terrier", label: "Design (Soon)" },
   { to: "/about", label: "Engineering & About" },

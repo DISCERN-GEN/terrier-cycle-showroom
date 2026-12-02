@@ -220,6 +220,8 @@ export const MSG = {
   general: "Hello VaVa Voom Cycles, I would like to enquire about your Terrier bicycle range.",
   product: (size: string) =>
     `Hello VaVa Voom Cycles, I am interested in the Terrier ${size}. Please provide pricing, upgrade options and availability.`,
+  performance29:
+    "Hello VaVa Voom Cycles, I would like to enquire about the Terrier 29 Performance MTB. Please share current pricing, availability and ordering details.",
   designCatalogue:
     "Hello VaVa Voom Cycles, I would like to design and personalise my Terrier bicycle. Please send me your design catalogue.",
   studio:

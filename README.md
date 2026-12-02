@@ -27,13 +27,14 @@ Key requirements:
    - Upgrades are strictly display-only informational price lists (no shopping cart, configurator controls, or running totals).
 
 4. Pages & Routing:
-   - Homepage (/) featuring hero with Showroom Display asset, range cards, studio teaser, Randburg workshop story, engineering philosophy, and roadmap.
+   - Homepage (/) led by the Terrier 29 performance MTB, with a horizontal carousel for the nine established youth-range models, studio teaser, Randburg workshop story, engineering philosophy, and innovation roadmap.
    - Catalogue page (/range) with wheel-size filtering and status badges.
    - Dedicated Product Detail Pages (/range/:size) with full specs, separated base model vs optional upgrades, and pre-filled WhatsApp enquiry CTA.
+   - Dedicated Terrier 29 performance page (/terrier-29) documenting confirmed specifications, the reported testing milestone and engineering development approach. It is a separate performance category, not a tenth youth-range size.
    - Design Your Terrier Teaser (/design-your-terrier): Coming Soon teaser only (no interactive configurator or mockups), featuring the studio teaser graphic and WhatsApp design catalogue request.
    - Wholesale & Retail Partners (/wholesale): No prices published, 'Contact us for a quotation', WhatsApp quotation button.
    - Regional Agent Application (/become-an-agent): Honest application form with WhatsApp handoff.
-   - About & Engineering (/about): Factory background, engineering discipline, and innovation roadmap featuring the Terrier 29 and mechanical automatic gear-change blueprint assets.
+   - About & Engineering (/about): Factory background, engineering discipline, completed Terrier 29 production milestone, and mechanical automatic gear-change development.
    - Contact (/contact) and Legal (/privacy, /terms).
 
 5. Lead-Capture AI Chat Assistant:
@@ -53,6 +54,10 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
 - **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Performance MTB milestone
+
+The first production-ready Terrier 29 has completed its reported testing and quality-control milestone. Confirmed details include hydroformed aluminium frame and chassis, carbon-fibre rims and handlebar, electronic shifting, full suspension, a compact lithium battery pack, dedicated charge port, and an 11.6 kg complete bicycle weight. The first unit completed two 500 km return-trip cycles. No retail price, stock quantity, delivery time or independent certification is published; customers enquire directly.
 
 ## Development
 

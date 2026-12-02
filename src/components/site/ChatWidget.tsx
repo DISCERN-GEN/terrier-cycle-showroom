@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import ReactMarkdown from "react-markdown";
 import { MessageCircle, Ruler, Send, X } from "lucide-react";
 import { chatTurn } from "@/lib/chat.functions";
-import { getProduct, waLink } from "@/lib/catalogue";
+import { getProduct, MSG, waLink } from "@/lib/catalogue";
 import { Button } from "@/components/ui/button";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -14,7 +14,7 @@ const SEEN_GREETING = "terrier-assist-greeting-seen";
 const GREETING: Message = {
   role: "assistant",
   content:
-    "Hi, I’m **Terrier Assist**. I can help you find a size to try, compare prices and equipment, or explain personalisation and how to enquire.",
+    "Hi, I’m **Terrier Assist**. I can help you find a size to try, compare prices and equipment, explain personalisation, or tell you about the Terrier 29 performance MTB.",
 };
 const FIT_QUESTION =
   "Who’s riding? Tell me their **height and barefoot inseam in cm** and how confidently they ride. If they already have a bike, what wheel size is it and how does it fit? You can also tell me your budget in rand.";
@@ -155,7 +155,7 @@ export function ChatWidget() {
           name: result.name || previous.name,
           contact: result.contact || previous.contact,
           reason: result.reason || previous.reason,
-          size: result.size || previous.size,
+          size: result.reason === "performance MTB" ? "" : result.size || previous.size,
         }));
       }
     } catch {
@@ -193,13 +193,15 @@ export function ChatWidget() {
   }
 
   const product = getProduct(lead.size);
+  const performanceEnquiry = lead.reason === "performance MTB";
   const enquiry = [
-    "Hello VaVa Voom Cycles,",
-    lead.name && `my name is ${lead.name}.`,
-    lead.reason
-      ? `I’m enquiring about ${lead.reason}.`
-      : "I’d like to enquire about the Terrier range.",
-    product && `Size of interest: ${product.name}.`,
+    performanceEnquiry ? MSG.performance29 : "Hello VaVa Voom Cycles,",
+    lead.name && `My name is ${lead.name}.`,
+    !performanceEnquiry &&
+      (lead.reason
+        ? `I’m enquiring about ${lead.reason}.`
+        : "I’d like to enquire about the Terrier range."),
+    !performanceEnquiry && product && `Size of interest: ${product.name}.`,
     lead.contact && `My contact: ${lead.contact}.`,
     "(Continued from Terrier Assist.)",
   ]
@@ -306,7 +308,9 @@ export function ChatWidget() {
             >
               <ReactMarkdown
                 urlTransform={(url) =>
-                  url === "/range" || (url.startsWith("/range/") && getProduct(url.slice(7)))
+                  url === "/range" ||
+                  url === "/terrier-29" ||
+                  (url.startsWith("/range/") && getProduct(url.slice(7)))
                     ? url
                     : ""
                 }

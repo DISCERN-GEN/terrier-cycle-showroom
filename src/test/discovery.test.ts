@@ -20,6 +20,13 @@ describe("product discovery", () => {
     expect(crawlerSummary()).toContain(`(${url})`);
   });
 
+  it("publishes the Terrier 29 performance page without a catalogue offer", () => {
+    const url = "https://terrier-cycle-showroom.lovable.app/terrier-29";
+    expect(sitemapXml().split(`<loc>${url}</loc>`)).toHaveLength(2);
+    expect(crawlerSummary()).toContain(`[Terrier 29 Performance MTB](${url})`);
+    expect(products.some((product) => product.wheel === 29)).toBe(false);
+  });
+
   it("publishes base equipment for the correct wheel-size group", () => {
     for (const product of products) {
       const equipment = baseEquipment(product);

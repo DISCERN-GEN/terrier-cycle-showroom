@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import workshop from "@/assets/randburg-workshop.jpg.asset.json";
 import gear from "@/assets/roadmap-auto-shift.jpg.asset.json";
 import { pageMeta } from "@/lib/seo";

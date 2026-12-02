@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { MSG } from "@/lib/catalogue";
 import { pageMeta } from "@/lib/seo";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
@@ -58,10 +58,7 @@ function Terrier29Page() {
       </section>
 
       <section className="site-container grid gap-12 py-16 md:py-24 lg:grid-cols-[0.8fr_1.2fr]">
-        <div>
-          <p className="eyebrow">Engineering the frame</p>
-          <h2 className="mt-4 text-3xl font-extrabold uppercase md:text-4xl">Reinforcement where it matters.</h2>
-        </div>
+        <div><p className="eyebrow">Engineering the frame</p><h2 className="mt-4 text-3xl font-extrabold uppercase md:text-4xl">Reinforcement where it matters.</h2></div>
         <div className="space-y-5 leading-relaxed text-muted-foreground">
           <p>The frame development process combined thousands of simulations across different conditions and scenarios with physical stress testing of the thin-shell, hollow frame architecture.</p>
           <p>Simulation and test observations were used to identify vulnerable areas. Internal honeycomb reinforcement was then applied selectively at critical locations rather than adding material indiscriminately throughout the frame.</p>
@@ -72,26 +69,15 @@ function Terrier29Page() {
 
       <section className="border-y border-border bg-card">
         <div className="site-container py-16 md:py-24">
-          <p className="eyebrow">Specification</p>
-          <h2 className="mt-4 text-3xl font-extrabold uppercase md:text-4xl">The build, at a glance.</h2>
+          <p className="eyebrow">Specification</p><h2 className="mt-4 text-3xl font-extrabold uppercase md:text-4xl">The build, at a glance.</h2>
           <div className="mt-10 grid gap-x-12 md:grid-cols-2">
-            {specifications.map(([label, value]) => (
-              <div key={label} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-4 border-b border-border py-4">
-                <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">{label}</p>
-                <p className="text-sm font-semibold">{value}</p>
-              </div>
-            ))}
+            {specifications.map(([label, value]) => <div key={label} className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-4 border-b border-border py-4"><p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">{label}</p><p className="text-sm font-semibold">{value}</p></div>)}
           </div>
         </div>
       </section>
 
       <section className="site-container grid gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <p className="eyebrow">Testing and quality control</p>
-          <h2 className="mt-4 text-3xl font-extrabold uppercase md:text-4xl">Tested beyond the workshop.</h2>
-          <p className="mt-5 leading-relaxed text-muted-foreground">The first production-ready unit completed two 500 km return-trip cycles — 1,000 km of accumulated return-trip testing — as part of the development and quality-control work reported by VaVa Voom Cycles.</p>
-          <p className="mt-4 leading-relaxed text-muted-foreground">The completed bicycle weighs 11.6 kg. The testing milestone and measured weight are stated as recorded by the manufacturer; detailed test protocols and independent certification are not being represented here.</p>
-        </div>
+        <div><p className="eyebrow">Testing and quality control</p><h2 className="mt-4 text-3xl font-extrabold uppercase md:text-4xl">Tested beyond the workshop.</h2><p className="mt-5 leading-relaxed text-muted-foreground">The first production-ready unit completed two 500 km return-trip cycles — 1,000 km of accumulated return-trip testing — as part of the development and quality-control work reported by VaVa Voom Cycles.</p><p className="mt-4 leading-relaxed text-muted-foreground">The completed bicycle weighs 11.6 kg. The testing milestone and measured weight are stated as recorded by the manufacturer; detailed test protocols and independent certification are not being represented here.</p></div>
         <div className="grid gap-4 sm:grid-cols-2">
           {[
             ["01", "Simulation", "Thousands of scenarios used to explore frame behaviour across conditions."],
@@ -105,7 +91,7 @@ function Terrier29Page() {
       <section className="border-y border-border bg-primary text-primary-foreground">
         <div className="site-container flex flex-col items-start justify-between gap-8 py-12 md:flex-row md:items-center md:py-16">
           <div><p className="font-display text-2xl font-black uppercase md:text-3xl">Want to know more?</p><p className="mt-3 max-w-xl text-sm">Contact VaVa Voom Cycles directly for current pricing, availability and ordering information.</p></div>
-          <WhatsAppButton message={MSG.performance29} variant="outline" className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"> <MessageCircle className="size-4" /> Enquire on WhatsApp</WhatsAppButton>
+          <WhatsAppButton message={MSG.performance29} variant="outline" className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary">Enquire on WhatsApp</WhatsAppButton>
         </div>
       </section>
     </>

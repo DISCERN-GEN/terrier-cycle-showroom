@@ -18,10 +18,13 @@ const specifications = [
 ] as const;
 
 export const Route = createFileRoute("/terrier-29")({
-  head: () => ({ meta: pageMeta(
-    "Terrier 29 Performance MTB — VaVa Voom Cycles",
-    "Discover the Terrier 29: hydroformed aluminium, carbon-fibre components, electronic shifting, full suspension and an 11.6 kg complete bicycle weight."
-  ) }),
+  head: () => ({
+    meta: pageMeta(
+      "Terrier 29 Performance MTB — VaVa Voom Cycles",
+      "Discover the Terrier 29: hydroformed aluminium, carbon-fibre components, electronic shifting, full suspension and an 11.6 kg complete bicycle weight."
+    ),
+    links: [{ rel: "canonical", href: "https://terrier-cycle-showroom.lovable.app/terrier-29" }],
+  }),
   component: Terrier29Page,
 });
 

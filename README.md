@@ -33,7 +33,7 @@ Key requirements:
    - Design Your Terrier Teaser (/design-your-terrier): Coming Soon teaser only (no interactive configurator or mockups), featuring the studio teaser graphic and WhatsApp design catalogue request.
    - Wholesale & Retail Partners (/wholesale): No prices published, 'Contact us for a quotation', WhatsApp quotation button.
    - Regional Agent Application (/become-an-agent): Honest application form with WhatsApp handoff.
-   - About & Engineering (/about): Factory background, engineering discipline, and innovation roadmap featuring the Terrier 29 and mechanical automatic gear-change blueprint assets.
+   - About & Engineering (/about): Factory background, engineering discipline, completed Terrier 29 production milestone, and mechanical automatic gear-change development.
    - Contact (/contact) and Legal (/privacy, /terms).
 
 5. Lead-Capture AI Chat Assistant:

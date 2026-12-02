@@ -14,8 +14,11 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BecomeAnAgentRouteImport } from './routes/become-an-agent'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DesignYourTerrierRouteImport } from './routes/design-your-terrier'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as Terrier29RouteImport } from './routes/terrier-29'
 import { Route as WholesaleRouteImport } from './routes/wholesale'
 import { Route as RangeIndexRouteImport } from './routes/range.index'
 import { Route as RangeSizeRouteImport } from './routes/range.$size'
@@ -45,14 +48,29 @@ const DesignYourTerrierRoute = DesignYourTerrierRouteImport.update({
   path: '/design-your-terrier',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Terrier29Route = Terrier29RouteImport.update({
+  id: '/terrier-29',
+  path: '/terrier-29',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WholesaleRoute = WholesaleRouteImport.update({
@@ -77,8 +95,11 @@ export interface FileRoutesByFullPath {
   '/become-an-agent': typeof BecomeAnAgentRoute
   '/contact': typeof ContactRoute
   '/design-your-terrier': typeof DesignYourTerrierRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/terrier-29': typeof Terrier29Route
   '/wholesale': typeof WholesaleRoute
   '/range/$size': typeof RangeSizeRoute
   '/range/': typeof RangeIndexRoute
@@ -89,8 +110,11 @@ export interface FileRoutesByTo {
   '/become-an-agent': typeof BecomeAnAgentRoute
   '/contact': typeof ContactRoute
   '/design-your-terrier': typeof DesignYourTerrierRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/terrier-29': typeof Terrier29Route
   '/wholesale': typeof WholesaleRoute
   '/range/$size': typeof RangeSizeRoute
   '/range': typeof RangeIndexRoute
@@ -102,8 +126,11 @@ export interface FileRoutesById {
   '/become-an-agent': typeof BecomeAnAgentRoute
   '/contact': typeof ContactRoute
   '/design-your-terrier': typeof DesignYourTerrierRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/terrier-29': typeof Terrier29Route
   '/wholesale': typeof WholesaleRoute
   '/range/$size': typeof RangeSizeRoute
   '/range/': typeof RangeIndexRoute
@@ -116,8 +143,11 @@ export interface FileRouteTypes {
     | '/become-an-agent'
     | '/contact'
     | '/design-your-terrier'
+    | '/llms.txt'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
+    | '/terrier-29'
     | '/wholesale'
     | '/range/$size'
     | '/range/'
@@ -128,8 +158,11 @@ export interface FileRouteTypes {
     | '/become-an-agent'
     | '/contact'
     | '/design-your-terrier'
+    | '/llms.txt'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
+    | '/terrier-29'
     | '/wholesale'
     | '/range/$size'
     | '/range'
@@ -140,8 +173,11 @@ export interface FileRouteTypes {
     | '/become-an-agent'
     | '/contact'
     | '/design-your-terrier'
+    | '/llms.txt'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
+    | '/terrier-29'
     | '/wholesale'
     | '/range/$size'
     | '/range/'
@@ -153,8 +189,11 @@ export interface RootRouteChildren {
   BecomeAnAgentRoute: typeof BecomeAnAgentRoute
   ContactRoute: typeof ContactRoute
   DesignYourTerrierRoute: typeof DesignYourTerrierRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   PrivacyRoute: typeof PrivacyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  Terrier29Route: typeof Terrier29Route
   WholesaleRoute: typeof WholesaleRoute
   RangeSizeRoute: typeof RangeSizeRoute
   RangeIndexRoute: typeof RangeIndexRoute
@@ -197,6 +236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DesignYourTerrierRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -204,11 +250,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
       fullPath: '/terms'
       preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terrier-29': {
+      id: '/terrier-29'
+      path: '/terrier-29'
+      fullPath: '/terrier-29'
+      preLoaderRoute: typeof Terrier29RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wholesale': {
@@ -241,8 +301,11 @@ const rootRouteChildren: RootRouteChildren = {
   BecomeAnAgentRoute: BecomeAnAgentRoute,
   ContactRoute: ContactRoute,
   DesignYourTerrierRoute: DesignYourTerrierRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   PrivacyRoute: PrivacyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  Terrier29Route: Terrier29Route,
   WholesaleRoute: WholesaleRoute,
   RangeSizeRoute: RangeSizeRoute,
   RangeIndexRoute: RangeIndexRoute,

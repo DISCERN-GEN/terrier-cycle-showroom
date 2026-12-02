@@ -21,19 +21,20 @@ Key requirements:
    - 27.5\" (flagship): R3,250 (Available, includes double-crown fork, disc brakes, tyre upgrade, and 1x12 drivetrain standard).
 
 3. Pricing & Upgrade Rules:
-   - Base model equipment: standard frame and handlebars, basic front shock fork, standard medium-fat tyres, no disc brakes.
+   - Base model equipment: 12–16 inch kids’ BMX bikes have training wheels. The 18–26 inch hardtails have front suspension, medium-fat tyres, a sloping top tube, a thicker down tube and 21-speed (3×7) gearing. The 27.5-inch flagship is a full-suspension competition MTB.
    - Free personalisation (R0): customer name decals, Charcoal Black or Arctic White base colour, custom accent colour, arranged via WhatsApp design catalogue.
    - Display-only paid upgrades price list: single-crown fork (R350 / R175 for 12\"-16\"), double-crown fork (R450 / R225 for 12\"-16\"), disc brakes (R300 / R150 for 12\"-16\"), hydraulic disc brakes ('Price on request'), tyre upgrade (R250 / R125 for 12\"-16\"), 28-speed for 26\" only (R350), full package (R750 / R375 for 12\"-16\").
    - Upgrades are strictly display-only informational price lists (no shopping cart, configurator controls, or running totals).
 
 4. Pages & Routing:
-   - Homepage (/) featuring hero with Showroom Display asset, range cards, studio teaser, Randburg workshop story, engineering philosophy, and roadmap.
+   - Homepage (/) led by the Terrier 29 performance MTB, with a horizontal carousel for the nine established youth-range models, studio teaser, Randburg workshop story, engineering philosophy, and innovation roadmap.
    - Catalogue page (/range) with wheel-size filtering and status badges.
    - Dedicated Product Detail Pages (/range/:size) with full specs, separated base model vs optional upgrades, and pre-filled WhatsApp enquiry CTA.
+   - Dedicated Terrier 29 performance page (/terrier-29) documenting confirmed specifications, the reported testing milestone and engineering development approach. It is a separate performance category, not a tenth youth-range size.
    - Design Your Terrier Teaser (/design-your-terrier): Coming Soon teaser only (no interactive configurator or mockups), featuring the studio teaser graphic and WhatsApp design catalogue request.
    - Wholesale & Retail Partners (/wholesale): No prices published, 'Contact us for a quotation', WhatsApp quotation button.
    - Regional Agent Application (/become-an-agent): Honest application form with WhatsApp handoff.
-   - About & Engineering (/about): Factory background, engineering discipline, and innovation roadmap featuring the Terrier 29 and mechanical automatic gear-change blueprint assets.
+   - About & Engineering (/about): Factory background, engineering discipline, completed Terrier 29 production milestone, and mechanical automatic gear-change development.
    - Contact (/contact) and Legal (/privacy, /terms).
 
 5. Lead-Capture AI Chat Assistant:
@@ -53,6 +54,10 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
 - **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Performance MTB milestone
+
+The first production-ready Terrier 29 has completed its reported testing and quality-control milestone. Confirmed details include hydroformed aluminium frame and chassis, carbon-fibre rims and handlebar, electronic shifting, full suspension, a compact lithium battery pack, dedicated charge port, and an 11.6 kg complete bicycle weight. The first unit completed two 500 km return-trip cycles. No retail price, stock quantity, delivery time or independent certification is published; customers enquire directly.
 
 ## Development
 

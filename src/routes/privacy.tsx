@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { COMPANY } from "@/lib/catalogue";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 import { PageHero } from "@/components/site/PageHero";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({ meta: pageMeta("Privacy Policy — VaVa Voom Cycles", "How VaVa Voom Cycles handles the information you share with us.") }),
+  head: () => pageHead("/privacy", "Privacy Policy — VaVa Voom Cycles", "How VaVa Voom Cycles handles the information you share with us."),
   component: () => (
     <>
       <PageHero eyebrow="Legal · draft to be reviewed" title="Privacy policy" />

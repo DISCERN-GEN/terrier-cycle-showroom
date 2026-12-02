@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MSG } from "@/lib/catalogue";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 import { PageHero } from "@/components/site/PageHero";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { HandoffForm, PROVINCES } from "@/components/site/HandoffForm";
 
 export const Route = createFileRoute("/wholesale")({
-  head: () => ({ meta: pageMeta("Wholesale & Retail Partners — VaVa Voom Cycles", "Stock the Terrier range. Bicycle shops, resellers and retail partners: contact us for a quotation.") }),
+  head: () => pageHead("/wholesale", "Wholesale & Retail Partners — VaVa Voom Cycles", "Stock the Terrier range. Bicycle shops, resellers and retail partners: contact us for a quotation."),
   component: Wholesale,
 });
 

@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 import { PageHero } from "@/components/site/PageHero";
 
 export const Route = createFileRoute("/terms")({
-  head: () => ({ meta: pageMeta("Terms — VaVa Voom Cycles", "Terms of use for the VaVa Voom Cycles website.") }),
+  head: () => pageHead("/terms", "Terms — VaVa Voom Cycles", "Terms of use for the VaVa Voom Cycles website."),
   component: () => (
     <>
       <PageHero eyebrow="Legal · draft to be reviewed" title="Terms of use" />

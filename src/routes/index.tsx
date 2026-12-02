@@ -12,10 +12,18 @@ import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: pageMeta(
-    "Terrier 29 Performance MTB — VaVa Voom Cycles",
-    "Meet the Terrier 29: a production-ready, full-suspension 29-inch performance MTB from VaVa Voom Cycles, engineered in South Africa."
-  ) }),
+  head: () => ({
+    meta: [
+      ...pageMeta(
+        "Terrier 29 Performance MTB — VaVa Voom Cycles",
+        "Meet the Terrier 29: a production-ready, full-suspension 29-inch performance MTB from VaVa Voom Cycles, engineered in South Africa."
+      ),
+      { property: "og:image", content: "https://terrier-cycle-showroom.lovable.app/__l5e/assets-v1/2911b38a-7de3-4a24-abd0-af125cde3173/showroom-display.png" },
+      { property: "og:image:alt", content: "VaVa Voom Cycles showroom" },
+      { name: "twitter:image", content: "https://terrier-cycle-showroom.lovable.app/__l5e/assets-v1/2911b38a-7de3-4a24-abd0-af125cde3173/showroom-display.png" },
+    ],
+    links: [{ rel: "canonical", href: "https://terrier-cycle-showroom.lovable.app/" }],
+  }),
   component: Index,
 });
 

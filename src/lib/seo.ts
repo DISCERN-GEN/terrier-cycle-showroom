@@ -1,4 +1,4 @@
-import { formatRand, products, type Product } from "./catalogue";
+import { formatRand, lowriders, lowriderRange, products, type Product } from "./catalogue";
 
 export const SITE_ORIGIN = "https://terrier-cycle-showroom.lovable.app";
 
@@ -6,13 +6,14 @@ export function siteUrl(path: string) {
   return new URL(path, SITE_ORIGIN).href;
 }
 
-export function productUrl(product: Product) {
+export function productUrl(product: { slug: string }) {
   return siteUrl(`/range/${product.slug}`);
 }
 
 const publicPages = [
   ["/", "Home"],
   ["/terrier-29", "Terrier 29 Performance MTB"],
+  ["/find-your-terrier", "Find your Terrier"],
   ["/range", "Terrier bicycle catalogue"],
   ["/about", "About and engineering"],
   ["/design-your-terrier", "Design Your Terrier"],
@@ -24,7 +25,7 @@ const publicPages = [
 ] as const;
 
 export function sitemapXml() {
-  const urls = [...publicPages.map(([path]) => siteUrl(path)), ...products.map(productUrl)];
+  const urls = [...publicPages.map(([path]) => siteUrl(path)), ...[...products, ...lowriders].map(productUrl)];
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -46,6 +47,9 @@ export function crawlerSummary() {
       (p) =>
         `- [${p.name}, ${p.size}](${productUrl(p)}): ${formatRand(p.basePrice)} · ${p.status}. ${p.description}`,
     ),
+    "",
+    "## Something Different",
+    ...lowriders.map((p) => `- [${p.name}](${productUrl(p)}): ${p.description} ${lowriderRange.wheels} wheels, ${lowriderRange.frames} frames. Lowrider range from ${formatRand(lowriderRange.fromPrice)}.`),
     "",
     "## Terrier 29 Performance MTB",
     "",

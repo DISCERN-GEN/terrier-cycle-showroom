@@ -1,12 +1,4 @@
-import t12 from "@/assets/december-terrier-12.webp.asset.json";
-import t14 from "@/assets/december-terrier-14.webp.asset.json";
-import t16 from "@/assets/december-terrier-16.webp.asset.json";
-import t18 from "@/assets/december-terrier-18.webp.asset.json";
-import t20 from "@/assets/december-terrier-20.webp.asset.json";
-import t22 from "@/assets/december-terrier-22.webp.asset.json";
-import t24 from "@/assets/december-terrier-24.webp.asset.json";
-import t26 from "@/assets/december-terrier-26.webp.asset.json";
-import t275 from "@/assets/december-terrier-27-5.webp.asset.json";
+import { images } from "./showroom-images";
 
 export type ProductStatus = "Available" | "Coming Soon" | "In Development" | "Not Currently Listed";
 
@@ -32,7 +24,7 @@ const HARDTAIL_EQUIPMENT = [
   "No disc brakes",
 ];
 const FLAGSHIP_EQUIPMENT = [
-  "29-inspired hardtail MTB frame with rigid rear triangle",
+  "Full-suspension competition MTB frame",
   "Advanced double-crown fork with shocks",
   "Disc brakes",
   "Tyre upgrade",
@@ -47,7 +39,7 @@ export const products: Product[] = [
     name: "Terrier 12",
     status: "Available",
     basePrice: 380,
-    image: t12.url,
+    image: images.models["12"],
     flagship: false,
     stage: "First bike",
     description: "Kids’ BMX-style first bike with training wheels.",
@@ -59,7 +51,7 @@ export const products: Product[] = [
     name: "Terrier 14",
     status: "Available",
     basePrice: 520,
-    image: t14.url,
+    image: images.models["14"],
     flagship: false,
     stage: "Developing confidence",
     description:
@@ -72,7 +64,7 @@ export const products: Product[] = [
     name: "Terrier 16",
     status: "Available",
     basePrice: 720,
-    image: t16.url,
+    image: images.models["16"],
     flagship: false,
     stage: "Growing independence",
     description: "Kids’ BMX-style bike with training wheels, the largest in the Terrier BMX range.",
@@ -84,7 +76,7 @@ export const products: Product[] = [
     name: "Terrier 18",
     status: "Available",
     basePrice: 920,
-    image: t18.url,
+    image: images.models["18"],
     flagship: false,
     stage: "Growing riders",
     description:
@@ -97,7 +89,7 @@ export const products: Product[] = [
     name: "Terrier 20",
     status: "Available",
     basePrice: 1290,
-    image: t20.url,
+    image: images.models["20"],
     flagship: false,
     stage: "Bigger riding",
     description:
@@ -110,7 +102,7 @@ export const products: Product[] = [
     name: "Terrier 22",
     status: "Available",
     basePrice: 1490,
-    image: t22.url,
+    image: images.models["22"],
     flagship: false,
     stage: "Stepping up",
     description:
@@ -123,7 +115,7 @@ export const products: Product[] = [
     name: "Terrier 24",
     status: "Available",
     basePrice: 1690,
-    image: t24.url,
+    image: images.models["24"],
     flagship: false,
     stage: "Progressing riders",
     description:
@@ -136,7 +128,7 @@ export const products: Product[] = [
     name: "Terrier 26",
     status: "Available",
     basePrice: 1890,
-    image: t26.url,
+    image: images.models["26"],
     flagship: false,
     stage: "Larger platform",
     description:
@@ -149,11 +141,11 @@ export const products: Product[] = [
     name: "Terrier 27.5",
     status: "Available",
     basePrice: 3250,
-    image: t275.url,
+    image: images.models["27-5"],
     flagship: true,
     stage: "Trail performance",
     description:
-      "Trail-performance hardtail MTB with a double-crown fork, disc brakes and 1×12 gearing.",
+      "A more affordable full-suspension competition MTB than the lightweight Terrier 29, with a double-crown fork, disc brakes and 1×12 gearing.",
   },
 ];
 
@@ -229,3 +221,37 @@ export const MSG = {
   wholesale:
     "Hello VaVa Voom Cycles, I am interested in becoming a wholesale customer or retail partner. Please contact me with a quotation.",
 };
+
+export const lowriderRange = {
+  fromPrice: 720,
+  wheels: "16″–20″",
+  frames: "Medium and Large",
+  colours: "Black or white",
+};
+
+export const lowriders = [
+  {
+    slug: "lowrider-upright",
+    name: "Terrier Lowrider Upright",
+    image: images.lowriderUpright,
+    description: "High swept-back bars and a compact cruiser frame for an upright riding position.",
+  },
+  {
+    slug: "lowrider-stretch",
+    name: "Terrier Lowrider Stretch",
+    image: images.lowriderStretch,
+    description: "A long, low chopper frame with forward-set pedals and an extended chainline.",
+  },
+];
+
+export function getLowrider(slug: string) {
+  return lowriders.find((model) => model.slug === slug);
+}
+
+export function getCatalogueModel(slug: string) {
+  return getProduct(slug) ?? getLowrider(slug);
+}
+
+export function lowriderMessage(name: string) {
+  return `Hello VaVa Voom Cycles, I’m interested in the ${name}. Please confirm wheel size, frame options, pricing and availability.`;
+}

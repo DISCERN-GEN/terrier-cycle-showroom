@@ -1,7 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check, Plus } from "lucide-react";
-import { baseEquipment, formatRand, getProduct, MSG, upgradesFor } from "@/lib/catalogue";
-import { productHead } from "@/lib/seo";
+import { baseEquipment, formatRand, getProduct, getCatalogueModel, getLowrider, MSG, upgradesFor } from "@/lib/catalogue";
+import { LowriderDetail } from "@/components/site/Lowrider";
+import { pageHead, productHead } from "@/lib/seo";
 import { ProductShare } from "@/components/site/ProductShare";
 import { AskForFitButton } from "@/components/site/ChatWidget";
 import { StatusBadge } from "@/components/site/StatusBadge";
@@ -9,11 +10,13 @@ import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 
 export const Route = createFileRoute("/range/$size")({
   loader: ({ params }) => {
-    const p = getProduct(params.size);
+    const p = getCatalogueModel(params.size);
     if (!p) throw notFound();
     return { slug: p.slug };
   },
   head: ({ loaderData }) => {
+    const cruiser = loaderData && getLowrider(loaderData.slug);
+    if (cruiser) return pageHead(`/range/${cruiser.slug}`, cruiser.name + " | Terrier Cycles", cruiser.description, cruiser.image);
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     if (!p)
       return {
@@ -45,6 +48,8 @@ export const Route = createFileRoute("/range/$size")({
 
 function ProductPage() {
   const { slug } = Route.useLoaderData();
+  const cruiser = getLowrider(slug);
+  if (cruiser) return <LowriderDetail model={cruiser} />;
   const p = getProduct(slug);
   if (!p) return null;
   const upgrades = upgradesFor(p);

@@ -34,12 +34,24 @@ describe("product discovery", () => {
         expect(equipment).toContain("Training wheels");
         expect(equipment).not.toContain("Basic front shock fork");
       } else if (product.flagship) {
-        expect(equipment).toContain("29-inspired hardtail MTB frame with rigid rear triangle");
+        expect(equipment).toContain("Full-suspension competition MTB frame");
         expect(equipment).toContain("1x12 (12-speed) drivetrain");
       } else {
         expect(equipment).toContain("3×7 (21-speed) drivetrain");
         expect(equipment).not.toContain("Training wheels");
       }
     }
+  });
+});
+
+describe("Lowrider discovery", () => {
+  it("keeps both model links distinct from the junior 20-inch bike", () => {
+    const sitemap = sitemapXml();
+    const summary = crawlerSummary();
+    for (const slug of ["lowrider-upright", "lowrider-stretch", "20"]) {
+      expect(sitemap).toContain(`/range/${slug}</loc>`);
+      expect(summary).toContain(`/range/${slug})`);
+    }
+    expect(summary).toContain("Lowrider range from R720");
   });
 });

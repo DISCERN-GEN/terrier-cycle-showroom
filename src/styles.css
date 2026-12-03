@@ -224,3 +224,22 @@
 @utility showroom-surface {
   background-color: var(--background);
 }
+
+@utility sport-heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+@utility category-link {
+  padding: .65rem 1rem;
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: .875rem;
+  &:hover, &[aria-current="page"] {
+    background: var(--foreground);
+    color: var(--background);
+  }
+}

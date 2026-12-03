@@ -15,7 +15,7 @@ export function Footer() {
         <div>
           <p className="eyebrow mb-3">Explore</p>
           <ul className="space-y-3 text-sm text-muted-foreground">
-            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-primary">{n.label}</Link></li>)}
+            {[...NAV, { to: "/wholesale", label: "Wholesale quotations" } as const, { to: "/become-an-agent", label: "Become an agent" } as const].map((n) => <li key={n.to}><Link to={n.to} className="hover:text-primary">{n.label}</Link></li>)}
           </ul>
         </div>
         <div>

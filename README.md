@@ -69,3 +69,7 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+### Replacing showroom images in Lovable
+
+Upload the image in Lovable and name the slot in your request, for example “Use this upload for lowriderStretch” or “Replace models.27-5 with this full-suspension bike”. The slot map is in `src/lib/showroom-images.ts`. Point the named slot to the new upload’s asset URL and retain the old pointer. Catalogue cards, detail pages and social previews use the same model image. The logo slot is the header/footer wordmark and mark is the browser icon. The empty brandStory and engineeringDetail slots are ready for the founder’s dogs and a suspension close-up. Those images appear automatically when their slots have a URL. Use uncropped bicycle images with both wheels visible.

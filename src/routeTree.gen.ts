@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BecomeAnAgentRouteImport } from './routes/become-an-agent'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DesignYourTerrierRouteImport } from './routes/design-your-terrier'
+import { Route as FindYourTerrierRouteImport } from './routes/find-your-terrier'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -46,6 +47,11 @@ const ContactRoute = ContactRouteImport.update({
 const DesignYourTerrierRoute = DesignYourTerrierRouteImport.update({
   id: '/design-your-terrier',
   path: '/design-your-terrier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindYourTerrierRoute = FindYourTerrierRouteImport.update({
+  id: '/find-your-terrier',
+  path: '/find-your-terrier',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/become-an-agent': typeof BecomeAnAgentRoute
   '/contact': typeof ContactRoute
   '/design-your-terrier': typeof DesignYourTerrierRoute
+  '/find-your-terrier': typeof FindYourTerrierRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/become-an-agent': typeof BecomeAnAgentRoute
   '/contact': typeof ContactRoute
   '/design-your-terrier': typeof DesignYourTerrierRoute
+  '/find-your-terrier': typeof FindYourTerrierRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -126,6 +134,7 @@ export interface FileRoutesById {
   '/become-an-agent': typeof BecomeAnAgentRoute
   '/contact': typeof ContactRoute
   '/design-your-terrier': typeof DesignYourTerrierRoute
+  '/find-your-terrier': typeof FindYourTerrierRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -143,6 +152,7 @@ export interface FileRouteTypes {
     | '/become-an-agent'
     | '/contact'
     | '/design-your-terrier'
+    | '/find-your-terrier'
     | '/llms.txt'
     | '/privacy'
     | '/sitemap.xml'
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/become-an-agent'
     | '/contact'
     | '/design-your-terrier'
+    | '/find-your-terrier'
     | '/llms.txt'
     | '/privacy'
     | '/sitemap.xml'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/become-an-agent'
     | '/contact'
     | '/design-your-terrier'
+    | '/find-your-terrier'
     | '/llms.txt'
     | '/privacy'
     | '/sitemap.xml'
@@ -189,6 +201,7 @@ export interface RootRouteChildren {
   BecomeAnAgentRoute: typeof BecomeAnAgentRoute
   ContactRoute: typeof ContactRoute
   DesignYourTerrierRoute: typeof DesignYourTerrierRoute
+  FindYourTerrierRoute: typeof FindYourTerrierRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -234,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/design-your-terrier'
       fullPath: '/design-your-terrier'
       preLoaderRoute: typeof DesignYourTerrierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/find-your-terrier': {
+      id: '/find-your-terrier'
+      path: '/find-your-terrier'
+      fullPath: '/find-your-terrier'
+      preLoaderRoute: typeof FindYourTerrierRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/llms.txt': {
@@ -301,6 +321,7 @@ const rootRouteChildren: RootRouteChildren = {
   BecomeAnAgentRoute: BecomeAnAgentRoute,
   ContactRoute: ContactRoute,
   DesignYourTerrierRoute: DesignYourTerrierRoute,
+  FindYourTerrierRoute: FindYourTerrierRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

@@ -31,10 +31,10 @@ describe("upgrade pricing", () => {
 
 
 describe("revised 27.5 equipment", () => {
-  it("uses the supplied hardtail frame while retaining included flagship upgrades", () => {
+  it("uses the full-suspension frame while retaining included flagship upgrades", () => {
     const product = getProduct("27-5");
     if (!product) throw new Error("Missing 27.5 model");
-    expect(baseEquipment(product)).toContain("29-inspired hardtail MTB frame with rigid rear triangle");
+    expect(baseEquipment(product)).toContain("Full-suspension competition MTB frame");
     expect(baseEquipment(product)).toContain("1x12 (12-speed) drivetrain");
     expect(product.basePrice).toBe(3250);
     expect(upgradesFor(product)).toEqual([]);

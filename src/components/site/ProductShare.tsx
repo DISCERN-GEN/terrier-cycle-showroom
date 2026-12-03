@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Copy, MessageCircle, Share2 } from "lucide-react";
-import type { Product } from "@/lib/catalogue";
+
 import { productUrl } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
-export function ProductShare({ product }: { product: Product }) {
+export function ProductShare({ product }: { product: { name: string; slug: string } }) {
   const [feedback, setFeedback] = useState("");
-  const title = `Terrier ${product.size} · VaVa Voom Cycles`;
+  const title = `${product.name} · VaVa Voom Cycles`;
   const url = productUrl(product);
   const encodedUrl = encodeURIComponent(url);
   const shares = [
@@ -42,14 +42,14 @@ export function ProductShare({ product }: { product: Product }) {
           type="button"
           variant="outline"
           className="min-h-11 rounded-full"
-          aria-label={`Share Terrier ${product.size}`}
+          aria-label={`Share ${product.name}`}
         >
           <Share2 aria-hidden /> Share
         </Button>
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        aria-label={`Share Terrier ${product.size}`}
+        aria-label={`Share ${product.name}`}
         className="w-59 space-y-1 p-2"
       >
         {typeof navigator !== "undefined" && typeof navigator.share === "function" && (

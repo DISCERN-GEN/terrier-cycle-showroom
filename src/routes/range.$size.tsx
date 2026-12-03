@@ -181,8 +181,10 @@ function ProductPage() {
       <section className="site-container pb-16 md:pb-24">
         <div className="border-l-2 border-primary py-2 pl-6">
           <p className="font-semibold">
-            Want to design and personalise your bike today? WhatsApp us for a design catalogue.
+            Personalise your Terrier
           </p>
+          <WhatsAppButton message={MSG.designCatalogue} className="my-3">Request the design catalogue</WhatsAppButton>
+          <br />
           <Link
             to="/design-your-terrier"
             className="mt-2 inline-block text-sm underline underline-offset-4 hover:text-primary"

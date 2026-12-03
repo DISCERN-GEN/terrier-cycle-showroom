@@ -15,10 +15,15 @@ export function Footer() {
         <div>
           <p className="eyebrow mb-3">Explore</p>
           <ul className="space-y-3 text-sm text-muted-foreground">
-            {[...NAV, { to: "/wholesale", label: "Wholesale quotations" } as const, { to: "/become-an-agent", label: "Become an agent" } as const].map((n) => <li key={n.to}><Link to={n.to} className="hover:text-primary">{n.label}</Link></li>)}
+            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-primary">{n.label}</Link></li>)}
           </ul>
         </div>
         <div>
+          <p className="eyebrow mb-3">Partner with TERRIER</p>
+          <ul className="mb-7 space-y-3 text-sm text-muted-foreground">
+            <li><Link to="/wholesale" className="hover:text-primary">Wholesale quotations</Link></li>
+            <li><Link to="/become-an-agent" className="hover:text-primary">Become an agent</Link></li>
+          </ul>
           <p className="eyebrow mb-3">Contact</p>
           <ul className="space-y-3 text-sm text-muted-foreground [&_a]:break-words">
             <li>Factory: {COMPANY.factory}</li>

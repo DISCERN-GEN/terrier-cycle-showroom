@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { formatRand, lowriderMessage, lowriderRange, lowriders } from "@/lib/catalogue";
+import { lowriderMessage, lowriderRange, lowriders } from "@/lib/catalogue";
 import { ProductShare } from "./ProductShare";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { AskForFitButton } from "./ChatWidget";
@@ -16,7 +16,7 @@ export function LowriderSection() {
         Something Different
       </h2>
       <p className="mt-3">
-        Lowrider range from {formatRand(lowriderRange.fromPrice)}. {lowriderRange.wheels} wheels ·{" "}
+        Lowrider range from {`R${lowriderRange.fromPrice.toFixed(2)}`}. {lowriderRange.wheels} wheels ·{" "}
         {lowriderRange.frames} frames.
       </p>
       <div className="mt-7 grid gap-6 md:grid-cols-2">
@@ -75,7 +75,7 @@ export function LowriderDetail({ model }: { model: (typeof lowriders)[number] })
             ))}
           </dl>
           <p className="my-5 font-bold">
-            Lowrider range from {formatRand(lowriderRange.fromPrice)}
+            Lowrider range from {`R${lowriderRange.fromPrice.toFixed(2)}`}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <WhatsAppButton message={lowriderMessage(model.name)}>

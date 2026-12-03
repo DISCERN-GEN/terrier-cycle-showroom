@@ -1,0 +1,17 @@
+name: Showroom validation
+on:
+  pull_request:
+  push:
+    branches: [design/white-terrier-showroom]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bunx tsc --noEmit
+      - run: bun run build

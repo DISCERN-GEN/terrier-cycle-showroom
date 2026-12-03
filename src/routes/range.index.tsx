@@ -37,7 +37,7 @@ function RangePage() {
         hardtail MTB. Compare retail prices, specs and upgrade options.
       </PageHero>
       <section className="site-container py-8 md:py-12" aria-labelledby="catalogue-models">
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-primary/25 bg-primary/5 p-4 sm:p-6">
+        <div className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-md border border-border bg-muted p-4 sm:p-6">
           <div className="flex items-start gap-3">
             <Ruler aria-hidden className="mt-1 size-5 shrink-0 text-primary" />
             <div>

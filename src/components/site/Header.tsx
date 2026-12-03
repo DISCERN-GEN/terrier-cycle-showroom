@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import logo from "@/assets/vavavoom-pitbull-logo.png.asset.json";
+import { BrandLogo } from "./BrandLogo";
 import { MSG, waLink } from "@/lib/catalogue";
 import { Button } from "@/components/ui/button";
 
@@ -18,23 +18,17 @@ export const NAV = [
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="site-container flex h-16 items-center justify-between gap-3 md:h-20">
-        <Link to="/" className="shrink-0" aria-label="VaVa Voom Cycles home">
-          <img
-            src={logo.url}
-            alt="VaVa Voom Cycles"
-            width={130}
-            height={50}
-            className="h-10 w-auto md:h-12"
-          />
+        <Link to="/" className="shrink-0" aria-label="Terrier Cycles home">
+          <BrandLogo />
         </Link>
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-full px-3 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
+              className="rounded-sm px-2 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
               activeProps={{ className: "bg-primary/10 text-primary" }}
             >
               {n.label}

@@ -26,75 +26,48 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-border">
-        <img
-          src={hero.url}
-          alt="Terrier 29 full-suspension mountain bike design visualisation in Arctic White and Charcoal Black"
-          fetchPriority="high"
-          width={1672}
-          height={760}
-          className="block h-auto w-full object-contain"
-        />
-        <div className="site-container grid items-center gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] md:py-24">
-          <div className="max-w-3xl">
-            <p className="eyebrow text-primary">VaVa Voom Cycles · Terrier Performance</p>
-            <p className="mt-5 inline-flex items-center gap-2 border border-primary/60 bg-background/70 px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-widest text-primary">
-              Production milestone · QC completed
-            </p>
-            <h1 className="mt-6 text-5xl font-black uppercase leading-[0.98] md:text-7xl lg:text-8xl">
-              Meet the
-              <br />
-              <span className="text-primary">Terrier 29.</span>
-            </h1>
-            <p className="mt-7 max-w-xl text-xl font-semibold md:text-2xl">
-              A new performance chapter. Engineered in South Africa.
-            </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              A 29-inch, full-suspension MTB developed around purposeful engineering, considered
-              weight and real-world testing. VaVa Voom Cycles reports that the first
-              production-ready unit has completed its testing and quality-control milestone.
-            </p>
-            <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <Button asChild className="h-12 rounded-sm px-6 text-xs font-bold uppercase">
-                <Link to="/terrier-29">
-                  Explore the Terrier 29 <ArrowRight />
-                </Link>
-              </Button>
-              <WhatsAppButton message={MSG.performance29} variant="outline">
-                Enquire about the 29
-              </WhatsAppButton>
-            </div>
-            <p className="mt-7 text-xs text-muted-foreground">
-              Pricing and ordering details are confirmed directly with VaVa Voom Cycles.
-            </p>
+      <section className="border-b border-border">
+        <div className="site-container grid items-center gap-x-10 gap-y-6 py-8 md:py-14 lg:grid-cols-[2fr_3fr]">
+          <div>
+            <p className="eyebrow flex items-center gap-3 before:h-0.5 before:w-8 before:bg-primary">South African performance MTB</p>
+            <h1 className="mt-4 font-display text-5xl font-black uppercase leading-none tracking-tight sm:text-7xl">Terrier 29.</h1>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:max-w-md lg:justify-self-end">
-            {[
-              ["11.6 kg", "Complete bicycle weight"],
-              ["29″", "Wheel platform"],
-              ["Carbon fibre", "Rims and handlebar"],
-              ["Electronic", "Gear shifting"],
-            ].map(([value, label]) => (
-              <div
-                key={label}
-                className="border border-border/80 bg-background/85 p-4 backdrop-blur-sm sm:p-5"
-              >
-                <p className="font-display text-xl font-black uppercase text-primary sm:text-2xl">
-                  {value}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{label}</p>
-              </div>
-            ))}
-            <div className="col-span-2 border-l-2 border-primary bg-background/80 px-5 py-4 backdrop-blur-sm">
-              <p className="font-mono text-xs uppercase tracking-widest text-primary">
-                Road-tested
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Two completed 500 km return-trip cycles.
-              </p>
+          <img
+            src={hero.url}
+            alt="Terrier 29 full-suspension mountain bike in Arctic White and Charcoal Black"
+            fetchPriority="high"
+            width={1672}
+            height={760}
+            className="block h-auto w-full lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          />
+          <div>
+            <p className="max-w-md text-lg leading-relaxed text-muted-foreground">
+              A full-suspension mountain bike engineered in South Africa. The first production-ready unit has completed testing and quality control.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-5">
+              <Button asChild className="h-12 px-5 font-semibold">
+                <Link to="/terrier-29">Explore the Terrier 29 <ArrowRight /></Link>
+              </Button>
+              <Link to="/range" className="text-sm font-semibold underline underline-offset-4">Browse the range</Link>
             </div>
+            <a href={waLink(MSG.performance29)} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-sm text-primary underline underline-offset-4">
+              Enquire about the 29 on WhatsApp
+            </a>
           </div>
         </div>
+        <dl className="site-container grid grid-cols-2 gap-5 border-t border-border py-6 md:grid-cols-4">
+          {[
+            ["Bicycle weight", "11.6 kg"],
+            ["Wheel size", "29″"],
+            ["Rims and handlebar", "Carbon fibre"],
+            ["Gear shifting", "Electronic"],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-xs text-muted-foreground">{label}</dt>
+              <dd className="mt-1 font-display text-xl font-bold">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="border-b border-border bg-card">
@@ -274,7 +247,7 @@ function Index() {
           </p>
           <Link
             to="/wholesale"
-            className="mt-6 inline-block bg-arctic px-5 py-3 text-sm font-bold uppercase tracking-wider text-arctic-foreground"
+            className="mt-6 inline-block border border-border bg-arctic px-5 py-3 text-sm font-bold uppercase tracking-wider text-arctic-foreground"
           >
             Wholesale enquiry
           </Link>
@@ -287,14 +260,14 @@ function Index() {
           </p>
           <Link
             to="/become-an-agent"
-            className="mt-6 inline-block bg-arctic px-5 py-3 text-sm font-bold uppercase tracking-wider text-arctic-foreground"
+            className="mt-6 inline-block border border-border bg-arctic px-5 py-3 text-sm font-bold uppercase tracking-wider text-arctic-foreground"
           >
             Apply to be an agent
           </Link>
         </div>
       </section>
 
-      <section className="border-t border-border bg-primary text-primary-foreground">
+      <section className="border-t border-border bg-muted">
         <div className="site-container flex flex-wrap items-center justify-between gap-8 py-12 md:py-16">
           <div>
             <p className="font-display text-2xl font-black uppercase md:text-3xl">

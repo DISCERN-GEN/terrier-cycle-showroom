@@ -80,42 +80,42 @@
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.17 0.004 260);
-  --foreground: oklch(0.97 0.004 240);
-  --card: oklch(0.21 0.004 260);
-  --card-foreground: oklch(0.97 0.004 240);
-  --popover: oklch(0.21 0.004 260);
-  --popover-foreground: oklch(0.97 0.004 240);
-  --primary: oklch(0.88 0.22 128);
-  --primary-foreground: oklch(0.17 0.004 260);
-  --secondary: oklch(0.97 0.004 240);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.19 0.005 155);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.42 0.076 155);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.955 0.003 150);
   --secondary-foreground: oklch(0.17 0.004 260);
-  --muted: oklch(0.25 0.004 260);
-  --muted-foreground: oklch(0.7 0.008 250);
-  --accent: oklch(0.28 0.004 260);
-  --accent-foreground: oklch(0.97 0.004 240);
+  --muted: oklch(0.965 0.003 150);
+  --muted-foreground: oklch(0.425 0.009 155);
+  --accent: oklch(0.945 0.01 150);
+  --accent-foreground: var(--foreground);
   --destructive: oklch(0.65 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.32 0.004 260);
-  --input: oklch(0.32 0.004 260);
-  --ring: oklch(0.88 0.22 128);
-  --arctic: oklch(0.97 0.004 240);
+  --border: oklch(0.86 0.005 150);
+  --input: oklch(0.73 0.009 150);
+  --ring: var(--primary);
+  --arctic: oklch(1 0 0);
   --arctic-foreground: oklch(0.17 0.004 260);
   --whatsapp: oklch(0.68 0.17 150);
   --shadow-icon: 0 2px 2px oklch(0 0 0 / 0.35);
-  --chart-1: oklch(0.88 0.22 128);
+  --chart-1: var(--primary);
   --chart-2: oklch(0.7 0.008 250);
   --chart-3: oklch(0.5 0.008 250);
   --chart-4: oklch(0.4 0.008 250);
   --chart-5: oklch(0.3 0.008 250);
-  --sidebar: oklch(0.21 0.004 260);
-  --sidebar-foreground: oklch(0.97 0.004 240);
-  --sidebar-primary: oklch(0.88 0.22 128);
-  --sidebar-primary-foreground: oklch(0.17 0.004 260);
-  --sidebar-accent: oklch(0.28 0.004 260);
-  --sidebar-accent-foreground: oklch(0.97 0.004 240);
-  --sidebar-border: oklch(0.32 0.004 260);
-  --sidebar-ring: oklch(0.88 0.22 128);
+  --sidebar: var(--muted);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 }
 
 @layer base {
@@ -223,9 +223,4 @@
 
 @utility showroom-surface {
   background-color: var(--background);
-  background-image: radial-gradient(
-    ellipse at 83% 0%,
-    color-mix(in oklab, var(--primary) 13%, var(--background)),
-    transparent 58%
-  );
 }

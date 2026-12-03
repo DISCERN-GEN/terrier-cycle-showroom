@@ -203,7 +203,7 @@ function Terrier29Page() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-primary text-primary-foreground">
+      <section className="border-y border-border bg-muted">
         <div className="site-container flex flex-col items-start justify-between gap-8 py-12 md:flex-row md:items-center md:py-16">
           <div>
             <p className="font-display text-2xl font-black uppercase md:text-3xl">
@@ -217,7 +217,6 @@ function Terrier29Page() {
           <WhatsAppButton
             message={MSG.performance29}
             variant="outline"
-            className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
           >
             Enquire on WhatsApp
           </WhatsAppButton>

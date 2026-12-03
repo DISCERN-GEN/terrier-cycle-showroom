@@ -6,7 +6,7 @@ import { StatusBadge } from "./StatusBadge";
 
 export function ProductCard({ p }: { p: Product }) {
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/45">
+    <article className="group flex min-w-0 flex-col overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-primary/45">
       <Link
         to="/range/$size"
         params={{ size: p.slug }}
@@ -44,7 +44,7 @@ export function ProductCard({ p }: { p: Product }) {
             <Link
               to="/range/$size"
               params={{ size: p.slug }}
-              className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground hover:bg-primary/85"
+              className="grid size-11 place-items-center rounded-full border border-border text-foreground hover:border-primary hover:text-primary"
               aria-label={`View details for ${p.name}`}
             >
               <ArrowUpRight className="size-5" aria-hidden />

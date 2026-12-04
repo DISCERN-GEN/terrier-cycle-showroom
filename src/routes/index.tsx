@@ -10,7 +10,7 @@ const rides = [
   { category: "kids", name: "Kids’ BMX", image: images.models["12"] },
   { category: "junior", name: "Junior & everyday MTB", image: images.models["20"] },
   { category: "performance", name: "Performance MTB", image: images.performance29 },
-  { category: "lowriders", name: "Something Different", image: images.lowriderStretch },
+  { category: "lowriders", name: "Something Different", image: "/showroom/lowrider-stretch.webp" },
 ] as const;
 
 export const Route = createFileRoute("/")({

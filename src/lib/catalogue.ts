@@ -15,7 +15,16 @@ export interface Product {
   description: string;
 }
 
-const BMX_EQUIPMENT = ["Kids’ BMX-style frame", "Training wheels"];
+export const frameColours = [{name:"Charcoal Black",hex:"#252525"},{name:"Arctic White",hex:"#FFFFFF"}] as const;
+export const accentColours = [
+{name:"Acid Lime",hex:"#B7F900"},{name:"Red",hex:"#EF2525"},{name:"Royal Blue",hex:"#1456D9"},
+{name:"Turquoise",hex:"#00BBD4"},{name:"Orange",hex:"#FF7800"},{name:"Yellow",hex:"#FFDC00"},
+{name:"Purple",hex:"#8129C7"},{name:"Magenta",hex:"#DF1990"},{name:"Forest Green",hex:"#167743"},
+{name:"Pink",hex:"#FF83BD"},{name:"Silver",hex:"#B8BEC5"},{name:"Gold",hex:"#CDA434"}
+] as const;
+export const colourDescription = "Frame base: Charcoal Black or Arctic White. Any custom-mixed accent colour is available; the 12 displayed colours are examples, not limits.";
+export const performance29 = {slug:"29",name:"Terrier 29 Performance MTB",size:'29"',wheel:29,basePrice:3890,image:images.performance29Catalogue,description:"Full-suspension competition MTB with 12-speed (1×12) drivetrain.",flagship:true,stage:"Competition performance",status:"Available" as const};
+const BMX_EQUIPMENT = ["Kids’ BMX-style frame", "Training wheels", "Single speed"];
 const HARDTAIL_EQUIPMENT = [
   "Sloping top tube and thicker down tube",
   "Basic front shock fork",
@@ -25,7 +34,7 @@ const HARDTAIL_EQUIPMENT = [
 ];
 const FLAGSHIP_EQUIPMENT = [
   "Full-suspension competition MTB frame",
-  "Advanced double-crown fork with shocks",
+  "Performance front suspension fork",
   "Disc brakes",
   "Tyre upgrade",
   "1x12 (12-speed) drivetrain",
@@ -145,7 +154,7 @@ export const products: Product[] = [
     flagship: true,
     stage: "Trail performance",
     description:
-      "A more affordable full-suspension competition MTB than the lightweight Terrier 29, with a double-crown fork, disc brakes and 1×12 gearing.",
+      "A more affordable full-suspension competition MTB than the lightweight Terrier 29, with a performance suspension fork, disc brakes and 1×12 gearing.",
   },
 ];
 
@@ -249,7 +258,7 @@ export function getLowrider(slug: string) {
 }
 
 export function getCatalogueModel(slug: string) {
-  return getProduct(slug) ?? getLowrider(slug);
+  return slug === "29" ? performance29 : getProduct(slug) ?? getLowrider(slug);
 }
 
 export function lowriderMessage(name: string) {

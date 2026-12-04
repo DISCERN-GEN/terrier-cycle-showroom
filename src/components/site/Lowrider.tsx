@@ -1,3 +1,4 @@
+import { ColourOptions } from "@/components/site/ColourOptions";
 import { Link } from "@tanstack/react-router";
 import { lowriderMessage, lowriderRange, lowriders } from "@/lib/catalogue";
 import { ProductShare } from "./ProductShare";
@@ -29,14 +30,14 @@ export function LowriderSection() {
           >
             <img
               src={model.image}
-              width={1200}
-              height={620}
+              width={1122}
+              height={1402}
               loading="lazy"
               alt={`${model.name} in black and white`}
-              className="aspect-[2/1] w-full object-contain"
+              className="aspect-[4/5] w-full object-contain"
             />
             <h3 className="sport-heading mt-4 text-2xl group-hover:underline">{model.name} ↗</h3>
-            <p className="mt-2 text-muted-foreground">{model.description}</p>
+            <p className="mt-2 text-muted-foreground">{model.description}</p><ColourOptions />
           </Link>
         ))}
       </div>
@@ -54,8 +55,8 @@ export function LowriderDetail({ model }: { model: (typeof lowriders)[number] })
         <img
           src={model.image}
           alt={`${model.name} in black and white`}
-          width={1200}
-          height={620}
+          width={1122}
+          height={1402}
           className="w-full"
         />
         <div>
@@ -74,6 +75,7 @@ export function LowriderDetail({ model }: { model: (typeof lowriders)[number] })
               </div>
             ))}
           </dl>
+          <ColourOptions />
           <p className="my-5 font-bold">
             Lowrider range from {`R${lowriderRange.fromPrice.toFixed(2)}`}
           </p>

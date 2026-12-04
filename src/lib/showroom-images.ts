@@ -17,6 +17,8 @@ import showroom from "@/assets/showroom-display.png.asset.json";
 export const images = {
   logo: "/showroom/brand-logo.webp",
   mark: "/showroom/brand-mark.webp",
+  // Lovable: replace this catalogue slot independently of the widescreen hero.
+  performance29Catalogue: "/showroom/performance-29.webp",
   performance29: "/showroom/performance-29.webp",
   lowriderUpright: "/showroom/lowrider-upright.webp",
   lowriderStretch: "/showroom/lowrider-stretch.webp",

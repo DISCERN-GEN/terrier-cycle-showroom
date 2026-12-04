@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { baseEquipment, getProduct, upgradesFor, waLink, MSG } from "@/lib/catalogue";
+import { accentColours, frameColours, colourDescription, performance29, baseEquipment, getProduct, upgradesFor, waLink, MSG } from "@/lib/catalogue";
 
 const price = (slug: string, name: string) => upgradesFor(getProduct(slug)!).find((u) => u.name === name)?.price;
 
@@ -40,3 +40,5 @@ describe("revised 27.5 equipment", () => {
     expect(upgradesFor(product)).toEqual([]);
   });
 });
+
+ it("offers two base colours and twelve unique accent examples without limiting custom colours",()=>{expect(frameColours).toHaveLength(2);expect(new Set(accentColours.map(c=>c.hex)).size).toBe(12);expect(colourDescription).toContain("Any custom-mixed");expect(performance29.basePrice).toBe(3890);});

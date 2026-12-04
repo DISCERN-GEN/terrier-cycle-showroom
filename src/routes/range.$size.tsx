@@ -1,3 +1,4 @@
+import { ColourOptions } from "@/components/site/ColourOptions";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check, Plus } from "lucide-react";
 import { baseEquipment, formatRand, getProduct, getCatalogueModel, getLowrider, MSG, upgradesFor } from "@/lib/catalogue";
@@ -70,9 +71,9 @@ function ProductPage() {
               src={p.image}
               alt={`${p.name} bicycle illustration`}
               fetchPriority="high"
-              width={1448}
-              height={1086}
-              className="aspect-[4/3] w-full object-contain"
+              width={1122}
+              height={1402}
+              className="aspect-[4/5] w-full object-contain"
             />
           </div>
           <div className="rounded-3xl border border-border bg-card/90 p-5 sm:p-7">
@@ -96,6 +97,7 @@ function ProductPage() {
                 Price in South African rand. Confirm price and availability with us on WhatsApp.
               </p>
             </div>
+            <ColourOptions />
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <WhatsAppButton message={MSG.product(p.size)} className="min-h-11 !rounded-full">
                 Enquire on WhatsApp

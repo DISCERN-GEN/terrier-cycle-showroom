@@ -1,3 +1,4 @@
+import { ColourOptions } from "@/components/site/ColourOptions";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { formatRand, products } from "@/lib/catalogue";
@@ -105,11 +106,11 @@ function Index() {
                   src={p.image}
                   alt={p.name}
                   loading="lazy"
-                  className="aspect-[4/3] w-full object-contain"
+                  className="aspect-[4/5] w-full object-contain"
                 />
                 <h3 className="sport-heading mt-3 text-xl group-hover:underline">{p.name}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{p.stage}</p>
-                <p className="mt-1 font-bold">{formatRand(p.basePrice)}</p>
+                <p className="mt-1 font-bold">{formatRand(p.basePrice)}</p><ColourOptions />
               </Link>
             ))}
         </div>

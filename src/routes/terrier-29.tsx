@@ -1,3 +1,4 @@
+import { ColourOptions } from "@/components/site/ColourOptions";
 import { images } from "@/lib/showroom-images";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -60,6 +61,8 @@ function Terrier29Page() {
                 MTB developed through simulation, physical testing and purposeful component choices.
               </p>
               <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                <ColourOptions />
+                <p className="font-bold">From R3,890</p>
                 <WhatsAppButton message={MSG.performance29}>
                   Enquire about the Terrier 29
                 </WhatsAppButton>

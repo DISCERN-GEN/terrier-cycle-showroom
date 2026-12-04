@@ -235,7 +235,7 @@ export const lowriderRange = {
   fromPrice: 720,
   wheels: "16″–20″",
   frames: "Medium and Large",
-  colours: "Black or white",
+  colours: "Charcoal Black or Arctic White",
 };
 
 export const lowriders = [

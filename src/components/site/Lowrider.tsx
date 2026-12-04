@@ -37,7 +37,7 @@ export function LowriderSection() {
               className="aspect-[4/5] w-full object-contain"
             />
             <h3 className="sport-heading mt-4 text-2xl group-hover:underline">{model.name} ↗</h3>
-            <p className="mt-2 text-muted-foreground">{model.description}</p><ColourOptions />
+            <p className="mt-2 text-muted-foreground">{model.description}</p><ColourOptions frameOnly />
           </Link>
         ))}
       </div>
@@ -75,7 +75,7 @@ export function LowriderDetail({ model }: { model: (typeof lowriders)[number] })
               </div>
             ))}
           </dl>
-          <ColourOptions />
+          <ColourOptions frameOnly />
           <p className="my-5 font-bold">
             Lowrider range from {`R${lowriderRange.fromPrice.toFixed(2)}`}
           </p>

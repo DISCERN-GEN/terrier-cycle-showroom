@@ -27,7 +27,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="site-container grid items-center gap-5 py-8 lg:grid-cols-[2fr_3fr] lg:gap-x-5 lg:py-14">
+      <section className="site-container race-stripe grid items-center gap-5 py-8 lg:grid-cols-[2fr_3fr] lg:gap-x-5 lg:py-14">
         <div>
           <p className="eyebrow border-l-4 border-lime-400 pl-3">29″ Competition series</p>
           <h1 className="sport-heading mt-4 text-[clamp(3.5rem,6.7vw,6.5rem)]">
@@ -116,7 +116,7 @@ function Index() {
         </div>
       </section>
       <section className="site-container py-8">
-        <div className="flex flex-wrap items-center justify-between gap-5 border-y py-7">
+        <div className="fit-accent flex flex-wrap items-center justify-between gap-5 border-y py-7">
           <div>
             <h2 className="sport-heading text-3xl">Find your Terrier</h2>
             <p className="mt-2">Compare fit, riding style and budget with Terrier Assist.</p>

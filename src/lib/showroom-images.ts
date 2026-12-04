@@ -1,11 +1,15 @@
-import t12 from "@/assets/december-terrier-12.webp.asset.json";
-import t14 from "@/assets/december-terrier-14.webp.asset.json";
-import t16 from "@/assets/december-terrier-16.webp.asset.json";
-import t18 from "@/assets/december-terrier-18.webp.asset.json";
-import t20 from "@/assets/december-terrier-20.webp.asset.json";
-import t22 from "@/assets/december-terrier-22.webp.asset.json";
-import t24 from "@/assets/december-terrier-24.webp.asset.json";
-import t26 from "@/assets/december-terrier-26.webp.asset.json";
+import c12 from "@/assets/catalogue-2026-terrier-12.webp.asset.json";
+import c14 from "@/assets/catalogue-2026-terrier-14.webp.asset.json";
+import c16 from "@/assets/catalogue-2026-terrier-16.webp.asset.json";
+import c18 from "@/assets/catalogue-2026-terrier-18.webp.asset.json";
+import c20 from "@/assets/catalogue-2026-terrier-20.webp.asset.json";
+import c22 from "@/assets/catalogue-2026-terrier-22.webp.asset.json";
+import c24 from "@/assets/catalogue-2026-terrier-24.webp.asset.json";
+import c26 from "@/assets/catalogue-2026-terrier-26.webp.asset.json";
+import c27_5 from "@/assets/catalogue-2026-terrier-27-5.webp.asset.json";
+import c29 from "@/assets/catalogue-2026-terrier-29.webp.asset.json";
+import clowrider_upright from "@/assets/catalogue-2026-terrier-lowrider-upright.webp.asset.json";
+import clowrider_stretch from "@/assets/catalogue-2026-terrier-lowrider-stretch.webp.asset.json";
 
 import workshop from "@/assets/randburg-workshop.jpg.asset.json";
 import studio from "@/assets/studio-configurator-teaser.png.asset.json";
@@ -18,10 +22,10 @@ export const images = {
   logo: "/showroom/brand-logo.webp",
   mark: "/showroom/brand-mark.webp",
   // Lovable: replace this catalogue slot independently of the widescreen hero.
-  performance29Catalogue: "/showroom/performance-29.webp",
+  performance29Catalogue: c29.url,
   performance29: "/showroom/performance-29.webp",
-  lowriderUpright: "/showroom/lowrider-upright.webp",
-  lowriderStretch: "/showroom/lowrider-stretch.webp",
+  lowriderUpright: clowrider_upright.url,
+  lowriderStretch: clowrider_stretch.url,
   workshop: workshop.url,
   designStudio: studio.url,
   innovation: innovation.url,
@@ -29,14 +33,14 @@ export const images = {
   engineeringDetail: "",
   brandStory: "",
   models: {
-    "12": t12.url,
-    "14": t14.url,
-    "16": t16.url,
-    "18": t18.url,
-    "20": t20.url,
-    "22": t22.url,
-    "24": t24.url,
-    "26": t26.url,
-    "27-5": "/showroom/performance-27-5-placeholder.svg",
+    "12": c12.url,
+    "14": c14.url,
+    "16": c16.url,
+    "18": c18.url,
+    "20": c20.url,
+    "22": c22.url,
+    "24": c24.url,
+    "26": c26.url,
+    "27-5": c27_5.url,
   },
 };

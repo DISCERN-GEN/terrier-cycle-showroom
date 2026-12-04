@@ -1,6 +1,7 @@
+import { ColourOptions } from "@/components/site/ColourOptions";
+import { images } from "@/lib/showroom-images";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import hero from "@/assets/december-terrier-29-hero.webp.asset.json";
 import { MSG } from "@/lib/catalogue";
 import { pageHead } from "@/lib/seo";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/terrier-29")({
       "/terrier-29",
       "Terrier 29 Performance MTB — VaVa Voom Cycles",
       "Discover the Terrier 29: hydroformed aluminium, carbon-fibre components, electronic shifting, full suspension and an 11.6 kg complete bicycle weight.",
-      hero.url,
+      images.performance29,
     ),
   component: Terrier29Page,
 });
@@ -60,6 +61,8 @@ function Terrier29Page() {
                 MTB developed through simulation, physical testing and purposeful component choices.
               </p>
               <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                <ColourOptions />
+                <p className="font-bold">From R3,890</p>
                 <WhatsAppButton message={MSG.performance29}>
                   Enquire about the Terrier 29
                 </WhatsAppButton>
@@ -100,9 +103,11 @@ function Terrier29Page() {
       </section>
 
       <figure className="site-container py-8">
-        <img src={hero.url} alt="Terrier 29 full-suspension mountain bike design visualisation" width={1672} height={760} loading="lazy" className="h-auto w-full object-contain" />
+        <img src={images.performance29} alt="Terrier 29 full-suspension mountain bike design visualisation" width={1672} height={760} loading="lazy" className="h-auto w-full object-contain" />
         <figcaption className="mt-2 text-xs text-muted-foreground">Illustrative design visualisation.</figcaption>
       </figure>
+      {images.engineeringDetail && <figure className="site-container pb-8"><img src={images.engineeringDetail} alt="Terrier 29 rear suspension and frame linkage detail" loading="lazy" className="w-full" /></figure>}
+      <div className="site-container pb-8"><Link to="/range/$size" params={{size:"27-5"}} className="font-semibold underline">Explore the more affordable 27.5″ full-suspension MTB →</Link></div>
       <section className="site-container grid gap-12 py-16 md:py-24 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <p className="eyebrow">Engineering the frame</p>
@@ -203,7 +208,7 @@ function Terrier29Page() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-primary text-primary-foreground">
+      <section className="border-y border-border bg-muted">
         <div className="site-container flex flex-col items-start justify-between gap-8 py-12 md:flex-row md:items-center md:py-16">
           <div>
             <p className="font-display text-2xl font-black uppercase md:text-3xl">
@@ -217,7 +222,6 @@ function Terrier29Page() {
           <WhatsAppButton
             message={MSG.performance29}
             variant="outline"
-            className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
           >
             Enquire on WhatsApp
           </WhatsAppButton>

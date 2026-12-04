@@ -1,7 +1,9 @@
+import { ColourOptions } from "@/components/site/ColourOptions";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check, Plus } from "lucide-react";
-import { baseEquipment, formatRand, getProduct, MSG, upgradesFor } from "@/lib/catalogue";
-import { productHead } from "@/lib/seo";
+import { baseEquipment, formatRand, getProduct, getCatalogueModel, getLowrider, MSG, upgradesFor } from "@/lib/catalogue";
+import { LowriderDetail } from "@/components/site/Lowrider";
+import { pageHead, productHead } from "@/lib/seo";
 import { ProductShare } from "@/components/site/ProductShare";
 import { AskForFitButton } from "@/components/site/ChatWidget";
 import { StatusBadge } from "@/components/site/StatusBadge";
@@ -9,11 +11,13 @@ import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 
 export const Route = createFileRoute("/range/$size")({
   loader: ({ params }) => {
-    const p = getProduct(params.size);
+    const p = getCatalogueModel(params.size);
     if (!p) throw notFound();
     return { slug: p.slug };
   },
   head: ({ loaderData }) => {
+    const cruiser = loaderData && getLowrider(loaderData.slug);
+    if (cruiser) return pageHead(`/range/${cruiser.slug}`, cruiser.name + " | Terrier Cycles", cruiser.description, cruiser.image);
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     if (!p)
       return {
@@ -45,6 +49,8 @@ export const Route = createFileRoute("/range/$size")({
 
 function ProductPage() {
   const { slug } = Route.useLoaderData();
+  const cruiser = getLowrider(slug);
+  if (cruiser) return <LowriderDetail model={cruiser} />;
   const p = getProduct(slug);
   if (!p) return null;
   const upgrades = upgradesFor(p);
@@ -65,9 +71,9 @@ function ProductPage() {
               src={p.image}
               alt={`${p.name} bicycle illustration`}
               fetchPriority="high"
-              width={1448}
-              height={1086}
-              className="aspect-[4/3] w-full object-contain"
+              width={1122}
+              height={1402}
+              className="aspect-[4/5] w-full object-contain"
             />
           </div>
           <div className="rounded-3xl border border-border bg-card/90 p-5 sm:p-7">
@@ -91,6 +97,7 @@ function ProductPage() {
                 Price in South African rand. Confirm price and availability with us on WhatsApp.
               </p>
             </div>
+            <ColourOptions />
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <WhatsAppButton message={MSG.product(p.size)} className="min-h-11 !rounded-full">
                 Enquire on WhatsApp
@@ -176,8 +183,10 @@ function ProductPage() {
       <section className="site-container pb-16 md:pb-24">
         <div className="border-l-2 border-primary py-2 pl-6">
           <p className="font-semibold">
-            Want to design and personalise your bike today? WhatsApp us for a design catalogue.
+            Personalise your Terrier
           </p>
+          <WhatsAppButton message={MSG.designCatalogue} className="my-3">Request the design catalogue</WhatsAppButton>
+          <br />
           <Link
             to="/design-your-terrier"
             className="mt-2 inline-block text-sm underline underline-offset-4 hover:text-primary"

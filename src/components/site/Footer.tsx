@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/vavavoom-pitbull-logo.png.asset.json";
+import { BrandLogo } from "./BrandLogo";
 import { COMPANY, MSG, waLink } from "@/lib/catalogue";
 import { NAV } from "./Header";
 
@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="border-t border-border bg-card">
       <div className="site-container grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] md:py-20">
         <div className="md:col-span-2 lg:col-span-1">
-          <img src={logo.url} alt="VaVa Voom Cycles" loading="lazy" width={220} height={84} className="h-16 w-auto" />
+          <BrandLogo />
           <p className="mt-4 font-display text-2xl font-extrabold uppercase">Terrier — Never back down.</p>
           <p className="mt-2 max-w-sm text-sm text-muted-foreground">Engineered by South African engineers. Built for what's next.</p>
         </div>
@@ -19,6 +19,11 @@ export function Footer() {
           </ul>
         </div>
         <div>
+          <p className="eyebrow mb-3">Partner with TERRIER</p>
+          <ul className="mb-7 space-y-3 text-sm text-muted-foreground">
+            <li><Link to="/wholesale" className="hover:text-primary">Wholesale quotations</Link></li>
+            <li><Link to="/become-an-agent" className="hover:text-primary">Become an agent</Link></li>
+          </ul>
           <p className="eyebrow mb-3">Contact</p>
           <ul className="space-y-3 text-sm text-muted-foreground [&_a]:break-words">
             <li>Factory: {COMPANY.factory}</li>

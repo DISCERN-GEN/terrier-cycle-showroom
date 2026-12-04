@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-labelledby="title">
+  <title id="title">Terrier 27.5 full-suspension competition MTB. Photography coming soon.</title>
+  <rect width="720" height="540" fill="#f6f7f4"/>
+  <g fill="#171b19" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="360" y="175" font-size="22" font-weight="700" letter-spacing="4">TERRIER PERFORMANCE</text>
+    <text x="354" y="298" font-size="114" font-style="italic" font-weight="900">27.5″</text>
+    <path d="M289 331h142l-5 7H284z" fill="#9bcf28"/>
+    <text x="360" y="388" font-size="23">Full-suspension MTB</text>
+    <text x="360" y="430" font-size="18">Model photography coming soon</text>
+  </g>
+</svg>

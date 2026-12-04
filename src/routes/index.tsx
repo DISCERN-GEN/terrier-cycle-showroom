@@ -1,24 +1,25 @@
+import { ColourOptions } from "@/components/site/ColourOptions";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronRight } from "lucide-react";
-import hero from "@/assets/december-terrier-29-hero.webp.asset.json";
-import workshop from "@/assets/randburg-workshop.jpg.asset.json";
-import gear from "@/assets/roadmap-auto-shift.jpg.asset.json";
-import teaser from "@/assets/studio-configurator-teaser.png.asset.json";
-import { products, MSG, COMPANY, waLink } from "@/lib/catalogue";
+import { ArrowRight } from "lucide-react";
+import { formatRand, products } from "@/lib/catalogue";
+import { images } from "@/lib/showroom-images";
 import { pageHead } from "@/lib/seo";
-import { AskForFitButton } from "@/components/site/ChatWidget";
-import { ProductCard } from "@/components/site/ProductCard";
 import { DesignTeaser } from "@/components/site/DesignTeaser";
-import { WhatsAppButton } from "@/components/site/WhatsAppButton";
-import { Button } from "@/components/ui/button";
+
+const rides = [
+  { category: "kids", name: "Kids’ BMX", image: images.models["12"] },
+  { category: "junior", name: "Junior & everyday MTB", image: images.models["20"] },
+  { category: "performance", name: "Performance MTB", image: images.performance29 },
+  { category: "lowriders", name: "Something Different", image: images.lowriderStretch },
+] as const;
 
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "/",
-      "Terrier 29 Performance MTB and Terrier Bicycles | VaVa Voom Cycles",
-      "Meet the South African Terrier 29 full-suspension performance MTB and explore nine established Terrier bicycle wheel sizes.",
-      hero.url,
+      "Terrier Cycles | Built Different",
+      "Explore South African Terrier bicycles, from first BMX rides and Lowrider cruisers to full-suspension competition mountain bikes.",
+      images.performance29,
     ),
   component: Index,
 });
@@ -26,293 +27,120 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-border">
+      <section className="site-container grid items-center gap-5 py-8 lg:grid-cols-[2fr_3fr] lg:gap-x-5 lg:py-14">
+        <div>
+          <p className="eyebrow border-l-4 border-lime-400 pl-3">29″ Competition series</p>
+          <h1 className="sport-heading mt-4 text-[clamp(3.5rem,6.7vw,6.5rem)]">
+            Built
+            <br />
+            Different.
+          </h1>
+        </div>
         <img
-          src={hero.url}
-          alt="Terrier 29 full-suspension mountain bike design visualisation in Arctic White and Charcoal Black"
+          src={images.performance29}
+          alt="White and charcoal Terrier 29 full-suspension mountain bikes"
+          width={1440}
+          height={621}
           fetchPriority="high"
-          width={1672}
-          height={760}
-          className="block h-auto w-full object-contain"
+          className="w-full lg:col-start-2 lg:row-span-2 lg:row-start-1"
         />
-        <div className="site-container grid items-center gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] md:py-24">
-          <div className="max-w-3xl">
-            <p className="eyebrow text-primary">VaVa Voom Cycles · Terrier Performance</p>
-            <p className="mt-5 inline-flex items-center gap-2 border border-primary/60 bg-background/70 px-3 py-1.5 font-mono text-[0.68rem] uppercase tracking-widest text-primary">
-              Production milestone · QC completed
-            </p>
-            <h1 className="mt-6 text-5xl font-black uppercase leading-[0.98] md:text-7xl lg:text-8xl">
-              Meet the
-              <br />
-              <span className="text-primary">Terrier 29.</span>
-            </h1>
-            <p className="mt-7 max-w-xl text-xl font-semibold md:text-2xl">
-              A new performance chapter. Engineered in South Africa.
-            </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              A 29-inch, full-suspension MTB developed around purposeful engineering, considered
-              weight and real-world testing. VaVa Voom Cycles reports that the first
-              production-ready unit has completed its testing and quality-control milestone.
-            </p>
-            <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <Button asChild className="h-12 rounded-sm px-6 text-xs font-bold uppercase">
-                <Link to="/terrier-29">
-                  Explore the Terrier 29 <ArrowRight />
-                </Link>
-              </Button>
-              <WhatsAppButton message={MSG.performance29} variant="outline">
-                Enquire about the 29
-              </WhatsAppButton>
-            </div>
-            <p className="mt-7 text-xs text-muted-foreground">
-              Pricing and ordering details are confirmed directly with VaVa Voom Cycles.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:max-w-md lg:justify-self-end">
-            {[
-              ["11.6 kg", "Complete bicycle weight"],
-              ["29″", "Wheel platform"],
-              ["Carbon fibre", "Rims and handlebar"],
-              ["Electronic", "Gear shifting"],
-            ].map(([value, label]) => (
-              <div
-                key={label}
-                className="border border-border/80 bg-background/85 p-4 backdrop-blur-sm sm:p-5"
-              >
-                <p className="font-display text-xl font-black uppercase text-primary sm:text-2xl">
-                  {value}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{label}</p>
-              </div>
-            ))}
-            <div className="col-span-2 border-l-2 border-primary bg-background/80 px-5 py-4 backdrop-blur-sm">
-              <p className="font-mono text-xs uppercase tracking-widest text-primary">
-                Road-tested
-              </p>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Two completed 500 km return-trip cycles.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-border bg-card">
-        <div className="site-container grid gap-8 py-12 md:grid-cols-3 md:gap-12 md:py-16">
-          <div>
-            <p className="eyebrow">Frame development</p>
-            <h2 className="mt-3 text-xl font-bold uppercase">Hydroformed aluminium.</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              A thin-shell frame developed through simulation and physical stress testing, with
-              reinforcement targeted at identified critical areas.
-            </p>
-          </div>
-          <div>
-            <p className="eyebrow">Ride platform</p>
-            <h2 className="mt-3 text-xl font-bold uppercase">Full suspension.</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              A 29-inch platform with a complete bicycle weight of 11.6 kg.
-            </p>
-          </div>
-          <div>
-            <p className="eyebrow">Integrated systems</p>
-            <h2 className="mt-3 text-xl font-bold uppercase">Electronic shifting.</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Electronic gear shifting, a compact lithium battery pack and a dedicated charging
-              port.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="site-container py-16 md:py-24">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-12">
-          <div>
-            <p className="eyebrow">The Terrier catalogue</p>
-            <h2 className="mt-4 max-w-2xl text-3xl font-extrabold uppercase md:text-4xl">
-              Find your Terrier.
-            </h2>
-            <p className="mt-3 max-w-xl text-muted-foreground">
-              Explore the full range of nine established wheel sizes, from first rides through to
-              the 27.5-inch MTB.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <AskForFitButton />
+        <div>
+          <p className="max-w-md text-lg italic">
+            South African full-suspension performance. Meet the lightweight Terrier 29.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-4">
             <Link
               to="/range"
-              className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary"
+              className="inline-flex items-center gap-2 bg-lime-400 px-5 py-3 font-bold text-black"
             >
-              View the range <ArrowRight className="size-4" />
+              Explore the range <ArrowRight size={17} />
+            </Link>
+            <Link to="/terrier-29" className="py-2 font-bold underline underline-offset-4">
+              View 29″ Performance
             </Link>
           </div>
         </div>
-        <div
-          role="region"
-          aria-label="Terrier bicycle catalogue carousel"
-          tabIndex={0}
-          className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 [scrollbar-color:var(--color-primary)_var(--color-muted)]"
-        >
-          {products.map((p) => (
-            <div key={p.slug} className="w-[min(82vw,340px)] shrink-0 snap-start">
-              <ProductCard p={p} />
-            </div>
+      </section>
+      <section className="site-container border-t py-8">
+        <h2 className="sport-heading text-3xl">Choose your ride</h2>
+        <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {rides.map((ride) => (
+            <Link
+              key={ride.category}
+              to="/range"
+              search={{ category: ride.category }}
+              className="group flex flex-col justify-between border p-3"
+            >
+              <img
+                src={ride.image}
+                alt=""
+                loading="lazy"
+                className="aspect-[2/1] w-full object-contain"
+              />
+              <h3 className="mt-3 flex justify-between gap-1 text-sm font-bold sm:text-lg group-hover:underline">
+                {ride.name}
+                <span aria-hidden>↗</span>
+              </h3>
+            </Link>
           ))}
         </div>
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground">Swipe or scroll to explore the models.</p>
-          <Link
-            to="/range"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary"
-          >
-            See all nine sizes <ChevronRight className="size-4" />
+      </section>
+      <section className="site-container py-8">
+        <div className="flex items-end justify-between gap-3">
+          <h2 className="sport-heading text-3xl">Featured bikes</h2>
+          <Link to="/range" className="text-sm underline">
+            View all bikes
           </Link>
         </div>
-        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Name decals, Charcoal Black or Arctic White base colour and a custom accent are{" "}
-          <strong className="text-foreground">free</strong> on every youth-range Terrier. Optional
-          upgrades are priced separately.
-        </p>
-      </section>
-
-      <section className="border-y border-border bg-card">
-        <div className="site-container py-16 md:py-24">
-          <DesignTeaser />
+        <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {products
+            .filter((p) => ["12", "18", "26", "27-5"].includes(p.slug))
+            .map((p) => (
+              <Link
+                key={p.slug}
+                to="/range/$size"
+                params={{ size: p.slug }}
+                className="group border-b pb-4"
+              >
+                <img
+                  src={p.image}
+                  alt={p.name}
+                  loading="lazy"
+                  className="aspect-[4/5] w-full object-contain"
+                />
+                <h3 className="sport-heading mt-3 text-xl group-hover:underline">{p.name}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{p.stage}</p>
+                <p className="mt-1 font-bold">{formatRand(p.basePrice)}</p><ColourOptions />
+              </Link>
+            ))}
         </div>
       </section>
-
-      <section className="site-container grid items-center gap-10 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
-        <img
-          src={workshop.url}
-          alt="The VaVa Voom workshop in Randburg"
-          loading="lazy"
-          width={2048}
-          height={1152}
-          className="w-full border border-border"
-        />
-        <div>
-          <p className="eyebrow">Proudly South African</p>
-          <h2 className="mt-4 text-3xl font-extrabold uppercase md:text-4xl">Built in Randburg.</h2>
-          <p className="mt-4 text-muted-foreground">
-            VaVa Voom Cycles is a South African company with its factory in{" "}
-            {COMPANY.factory.split(",")[0]} and its office in {COMPANY.office}. We are building a
-            bicycle brand South Africans can be proud of — with local talent, practical engineering
-            and the ambition to keep improving.
-          </p>
-          <div className="mt-8 grid gap-8 border-t border-border pt-6 sm:grid-cols-2">
-            <div>
-              <p className="eyebrow">Philosophy</p>
-              <p className="mt-3 font-display text-lg font-bold">Understated design.</p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Good engineering solves real problems and improves the ride.
-              </p>
-            </div>
-            <div>
-              <p className="eyebrow">Practice</p>
-              <p className="mt-3 font-display text-lg font-bold">Purposeful work.</p>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Thoughtful design, testing and refinement — not marketing claims.
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/about"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-primary"
-          >
-            Engineering & about <ArrowRight className="size-4" />
-          </Link>
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-card">
-        <div className="site-container py-16 md:py-24">
-          <p className="eyebrow">Innovation in progress</p>
-          <h2 className="mt-4 text-3xl font-extrabold uppercase md:text-4xl">
-            Always moving forward.
-          </h2>
-          <div className="mt-10 grid gap-8 md:mt-12 md:grid-cols-2">
-            <article className="border border-border bg-background">
-              <img
-                src={gear.url}
-                alt="Mechanical automatic gear-change concept blueprint"
-                loading="lazy"
-                className="aspect-video w-full object-cover"
-              />
-              <div className="p-6">
-                <p className="eyebrow">In development</p>
-                <h3 className="mt-4 text-xl font-bold">Mechanical automatic gear-change</h3>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  Exploring automatic gear selection while keeping full rider override.
-                </p>
-              </div>
-            </article>
-            <article className="border border-border bg-background">
-              <img
-                src={teaser.url}
-                alt="Preview of the upcoming Design Your Terrier studio"
-                loading="lazy"
-                className="aspect-video w-full object-cover"
-              />
-              <div className="p-6">
-                <p className="eyebrow">Coming soon</p>
-                <h3 className="mt-4 text-xl font-bold">Design Your Terrier studio</h3>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  An interactive design and personalisation studio is in development.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className="site-container grid gap-12 py-16 md:grid-cols-2 md:gap-16 md:py-24">
-        <div className="border-t border-border pt-8">
-          <p className="eyebrow">Retail & wholesale</p>
-          <h2 className="mt-2 text-3xl font-extrabold uppercase">Stock the Terrier.</h2>
-          <p className="mt-3 text-muted-foreground">
-            Bicycle shops, resellers and retail partners — contact us for a quotation.
-          </p>
-          <Link
-            to="/wholesale"
-            className="mt-6 inline-block bg-arctic px-5 py-3 text-sm font-bold uppercase tracking-wider text-arctic-foreground"
-          >
-            Wholesale enquiry
-          </Link>
-        </div>
-        <div className="border-t border-border pt-8">
-          <p className="eyebrow">Regional agents</p>
-          <h2 className="mt-2 text-3xl font-extrabold uppercase">Represent VaVa Voom.</h2>
-          <p className="mt-3 text-muted-foreground">
-            Interested in representing the brand in your area? Tell us about yourself.
-          </p>
-          <Link
-            to="/become-an-agent"
-            className="mt-6 inline-block bg-arctic px-5 py-3 text-sm font-bold uppercase tracking-wider text-arctic-foreground"
-          >
-            Apply to be an agent
-          </Link>
-        </div>
-      </section>
-
-      <section className="border-t border-border bg-primary text-primary-foreground">
-        <div className="site-container flex flex-wrap items-center justify-between gap-8 py-12 md:py-16">
+      <section className="site-container py-8">
+        <div className="flex flex-wrap items-center justify-between gap-5 border-y py-7">
           <div>
-            <p className="font-display text-2xl font-black uppercase md:text-3xl">
-              Talk to us on WhatsApp.
-            </p>
-            <p className="mt-3 text-sm">
-              {COMPANY.phone} · {COMPANY.email}
-            </p>
+            <h2 className="sport-heading text-3xl">Find your Terrier</h2>
+            <p className="mt-2">Compare fit, riding style and budget with Terrier Assist.</p>
           </div>
-          <Button
-            asChild
-            variant="secondary"
-            className="h-12 rounded-sm px-6 text-xs font-bold uppercase"
-          >
-            <a href={waLink(MSG.general)} target="_blank" rel="noopener noreferrer">
-              Contact VaVa Voom
-            </a>
-          </Button>
+          <Link to="/find-your-terrier" className="category-link">
+            Find my size →
+          </Link>
+        </div>
+      </section>
+      <section className="site-container py-8">
+        <DesignTeaser />
+      </section>
+      <section className="site-container grid items-center gap-7 py-12 md:grid-cols-2">
+        <img src={images.workshop} loading="lazy" alt="The Randburg workshop" className="w-full" />
+        <div>
+          <p className="eyebrow">Terrier engineering</p>
+          <h2 className="sport-heading mt-3 text-4xl">Built in Randburg.</h2>
+          <p className="my-4">
+            TERRIER takes its name and its compact, muscular lines from the founder’s two pitbulls.
+            Meet the South African team behind the bikes.
+          </p>
+          <Link to="/about" className="font-bold underline underline-offset-4">
+            Our story &amp; engineering →
+          </Link>
         </div>
       </section>
     </>

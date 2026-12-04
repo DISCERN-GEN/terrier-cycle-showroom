@@ -1,6 +1,5 @@
+import { images } from "@/lib/showroom-images";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import workshop from "@/assets/randburg-workshop.jpg.asset.json";
-import gear from "@/assets/roadmap-auto-shift.jpg.asset.json";
 import { pageHead } from "@/lib/seo";
 import { PageHero } from "@/components/site/PageHero";
 import { StatusBadge } from "@/components/site/StatusBadge";
@@ -27,7 +26,7 @@ function About() {
 
       <section className="site-container grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2 lg:gap-16">
         <img
-          src={workshop.url}
+          src={images.workshop}
           alt="The VaVa Voom factory floor in Randburg"
           fetchPriority="high"
           width={2048}
@@ -51,6 +50,11 @@ function About() {
         </div>
       </section>
 
+      <section className="site-container py-10">
+        <h2 className="sport-heading text-3xl">The dogs behind Terrier</h2>
+        <p className="mt-3 max-w-2xl">The founder’s two pitbulls inspired the TERRIER name and the compact, muscular silhouette of the performance frame.</p>
+        {images.brandStory && <img src={images.brandStory} alt="The two dogs that inspired Terrier Cycles" loading="lazy" className="mt-5 w-full max-w-2xl" />}
+      </section>
       <section className="border-y border-border bg-card">
         <div className="site-container grid gap-10 py-16 md:grid-cols-3 md:py-24">
           {[
@@ -138,7 +142,7 @@ function About() {
             </article>
             <article className="grid gap-5 sm:grid-cols-[0.8fr_1.2fr]">
               <img
-                src={gear.url}
+                src={images.innovation}
                 alt="Mechanical automatic gear-change concept blueprint"
                 loading="lazy"
                 width={1376}

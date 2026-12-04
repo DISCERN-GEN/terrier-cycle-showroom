@@ -1,3 +1,4 @@
+import { ColourOptions } from "@/components/site/ColourOptions";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { formatRand, type Product } from "@/lib/catalogue";
@@ -6,19 +7,19 @@ import { StatusBadge } from "./StatusBadge";
 
 export function ProductCard({ p }: { p: Product }) {
   return (
-    <article className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/45">
+    <article className="group flex min-w-0 flex-col overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-primary/45">
       <Link
         to="/range/$size"
         params={{ size: p.slug }}
-        className="relative block aspect-[4/3] overflow-hidden bg-arctic"
+        className="relative block aspect-[4/5] overflow-hidden bg-arctic"
         aria-label={`View ${p.name} bicycle`}
       >
         <img
           src={p.image}
           alt={`${p.name} bicycle illustration`}
           loading="lazy"
-          width={1448}
-          height={1086}
+          width={1122}
+          height={1402}
           className="h-full w-full object-contain"
         />
 
@@ -34,6 +35,7 @@ export function ProductCard({ p }: { p: Product }) {
           </Link>
         </h3>
         <p className="text-sm leading-relaxed text-muted-foreground">{p.description}</p>
+        <ColourOptions />
         <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-border pt-4">
           <div>
             <p className="text-xs text-muted-foreground">Retail price</p>
@@ -44,7 +46,7 @@ export function ProductCard({ p }: { p: Product }) {
             <Link
               to="/range/$size"
               params={{ size: p.slug }}
-              className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground hover:bg-primary/85"
+              className="grid size-11 place-items-center rounded-full border border-border text-foreground hover:border-primary hover:text-primary"
               aria-label={`View details for ${p.name}`}
             >
               <ArrowUpRight className="size-5" aria-hidden />

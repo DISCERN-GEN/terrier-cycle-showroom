@@ -1,40 +1,32 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import logo from "@/assets/vavavoom-pitbull-logo.png.asset.json";
+import { BrandLogo } from "./BrandLogo";
 import { MSG, waLink } from "@/lib/catalogue";
 import { Button } from "@/components/ui/button";
 
 export const NAV = [
-  { to: "/terrier-29", label: "Terrier 29 Performance" },
-  { to: "/range", label: "Terrier Range" },
-  { to: "/design-your-terrier", label: "Design (Soon)" },
-  { to: "/about", label: "Engineering & About" },
-  { to: "/wholesale", label: "Wholesale" },
-  { to: "/become-an-agent", label: "Become an Agent" },
-  { to: "/contact", label: "Contact" },
+  { to: "/range", label: "Bikes" },
+  { to: "/terrier-29", label: "Performance" },
+  { to: "/design-your-terrier", label: "Personalise" },
+  { to: "/about", label: "Our story" },
+  { to: "/contact", label: "Support" },
 ] as const;
 
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="site-container flex h-16 items-center justify-between gap-3 md:h-20">
-        <Link to="/" className="shrink-0" aria-label="VaVa Voom Cycles home">
-          <img
-            src={logo.url}
-            alt="VaVa Voom Cycles"
-            width={130}
-            height={50}
-            className="h-10 w-auto md:h-12"
-          />
+        <Link to="/" className="shrink-0" aria-label="Terrier Cycles home">
+          <BrandLogo />
         </Link>
         <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-full px-3 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
+              className="rounded-sm px-2 py-2.5 text-sm font-semibold text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
               activeProps={{ className: "bg-primary/10 text-primary" }}
             >
               {n.label}
@@ -42,6 +34,7 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <Link to="/find-your-terrier" onClick={() => setOpen(false)} className="border-b-2 border-lime-400 py-2 text-sm font-bold">Find my size</Link>
           <Button
             asChild
             className="hidden h-11 rounded-full px-4 text-xs font-bold sm:inline-flex"

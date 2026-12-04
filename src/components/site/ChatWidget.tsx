@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import ReactMarkdown from "react-markdown";
 import { MessageCircle, Ruler, Send, X } from "lucide-react";
 import { chatTurn } from "@/lib/chat.functions";
-import { getProduct, MSG, waLink } from "@/lib/catalogue";
+import { getCatalogueModel, MSG, waLink } from "@/lib/catalogue";
 import { Button } from "@/components/ui/button";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -91,7 +91,7 @@ export function ChatWidget() {
 
     function handleFit(event: Event) {
       const slug = (event as CustomEvent<string>).detail;
-      const product = getProduct(slug);
+      const product = getCatalogueModel(slug);
       const question = product ? `Help me check the fit of the ${product.name}.` : STARTERS[0];
       greeted.current = true;
       rememberGreeting();
@@ -192,7 +192,7 @@ export function ChatWidget() {
     inputRef.current?.focus();
   }
 
-  const product = getProduct(lead.size);
+  const product = getCatalogueModel(lead.size);
   const performanceEnquiry = lead.reason === "performance MTB";
   const enquiry = [
     performanceEnquiry ? MSG.performance29 : "Hello VaVa Voom Cycles,",
@@ -201,7 +201,7 @@ export function ChatWidget() {
       (lead.reason
         ? `I’m enquiring about ${lead.reason}.`
         : "I’d like to enquire about the Terrier range."),
-    !performanceEnquiry && product && `Size of interest: ${product.name}.`,
+    !performanceEnquiry && product && `Model of interest: ${product.name}.`,
     lead.contact && `My contact: ${lead.contact}.`,
     "(Continued from Terrier Assist.)",
   ]
@@ -310,7 +310,7 @@ export function ChatWidget() {
                 urlTransform={(url) =>
                   url === "/range" ||
                   url === "/terrier-29" ||
-                  (url.startsWith("/range/") && getProduct(url.slice(7)))
+                  (url.startsWith("/range/") && getCatalogueModel(url.slice(7)))
                     ? url
                     : ""
                 }

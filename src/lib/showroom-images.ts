@@ -8,8 +8,8 @@ import c24 from "@/assets/catalogue-2026-terrier-24.webp.asset.json";
 import c26 from "@/assets/catalogue-2026-terrier-26.webp.asset.json";
 import c27_5 from "@/assets/catalogue-2026-terrier-27-5.webp.asset.json";
 import c29 from "@/assets/catalogue-2026-terrier-29.webp.asset.json";
-import clowrider_upright from "@/assets/catalogue-2026-terrier-lowrider-upright.webp.asset.json";
-import clowrider_stretch from "@/assets/catalogue-2026-terrier-lowrider-stretch.webp.asset.json";
+import clowrider_upright from "@/assets/catalogue-2026-terrier-lowrider-upright-v2.webp.asset.json";
+import clowrider_stretch from "@/assets/catalogue-2026-terrier-lowrider-stretch-v2.webp.asset.json";
 
 import workshop from "@/assets/randburg-workshop.jpg.asset.json";
 import studio from "@/assets/studio-configurator-teaser.png.asset.json";

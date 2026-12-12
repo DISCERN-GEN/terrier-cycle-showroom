@@ -55,7 +55,7 @@ function RangePage() {
         Find your first BMX, an everyday mountain bike, a full-suspension competition bike or a
         Lowrider cruiser.
       </PageHero>
-      <nav aria-label="Bike categories" className="site-container flex flex-wrap gap-2 py-6">
+      <nav aria-label="Bike categories" className="race-stripe site-container flex flex-wrap gap-2 py-6">
         <Link
           to="/range"
           search={{}}

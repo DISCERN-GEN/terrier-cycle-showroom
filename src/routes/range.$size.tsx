@@ -3,7 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check, Plus } from "lucide-react";
 import { baseEquipment, formatRand, getProduct, getCatalogueModel, getLowrider, MSG, upgradesFor } from "@/lib/catalogue";
 import { LowriderDetail } from "@/components/site/Lowrider";
-import { pageHead, productHead } from "@/lib/seo";
+import { lowriderHead, productHead } from "@/lib/seo";
 import { ProductShare } from "@/components/site/ProductShare";
 import { AskForFitButton } from "@/components/site/ChatWidget";
 import { StatusBadge } from "@/components/site/StatusBadge";
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/range/$size")({
   },
   head: ({ loaderData }) => {
     const cruiser = loaderData && getLowrider(loaderData.slug);
-    if (cruiser) return pageHead(`/range/${cruiser.slug}`, cruiser.name + " | Terrier Cycles", cruiser.description, cruiser.image);
+    if (cruiser) return lowriderHead(cruiser);
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     if (!p)
       return {

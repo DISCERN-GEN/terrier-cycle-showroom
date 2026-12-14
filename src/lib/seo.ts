@@ -1,4 +1,6 @@
-import { colourDescription, accentColours, performance29, formatRand, lowriders, lowriderRange, products, type Product } from "./catalogue";
+import { COMPANY, colourDescription, accentColours, performance29, formatRand, lowriders, lowriderRange, products, type Product } from "./catalogue";
+import { images } from "./showroom-images";
+import { socialImages } from "./social-images";
 
 export const SITE_ORIGIN = "https://terrier-cycle-showroom.lovable.app";
 
@@ -66,7 +68,9 @@ export function crawlerSummary() {
 
 export function pageHead(path: string, title: string, description: string, image?: string) {
   const url = siteUrl(path);
-  const imageUrl = image && siteUrl(image);
+  const shareImage = socialImages[path] ?? image;
+  const imageUrl = shareImage && siteUrl(shareImage);
+  const label = publicPages.find(([page]) => page === path)?.[1] ?? title.split(" | ")[0] ?? title;
   return {
     links: [{ rel: "canonical", href: url }],
     meta: [
@@ -84,11 +88,75 @@ export function pageHead(path: string, title: string, description: string, image
       ...(imageUrl
         ? [
             { property: "og:image", content: imageUrl },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
+            { property: "og:image:type", content: "image/jpeg" },
             { property: "og:image:alt", content: title },
             { name: "twitter:image", content: imageUrl },
           ]
         : []),
     ],
+    scripts: path === "/" ? [] : [jsonLd({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: siteUrl("/") },
+        ...(path.startsWith("/range/") ? [{ "@type": "ListItem", position: 2, name: "Terrier bicycle catalogue", item: siteUrl("/range") }] : []),
+        { "@type": "ListItem", position: path.startsWith("/range/") ? 3 : 2, name: label, item: url },
+      ],
+    })],
+  };
+}
+
+function jsonLd(data: object) {
+  return { type: "application/ld+json", children: JSON.stringify(data).replace(/</g, "\\u003c") };
+}
+
+export function businessScript() {
+  return jsonLd({
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": siteUrl("/#business"),
+    name: "VaVa Voom Cycles",
+    url: siteUrl("/"),
+    logo: siteUrl(images.logo),
+    telephone: COMPANY.phone,
+    email: COMPANY.email,
+    address: { "@type": "PostalAddress", addressLocality: "Randburg", addressCountry: "ZA" },
+    location: { "@type": "Place", name: "Willowmore office", address: { "@type": "PostalAddress", addressLocality: "Willowmore", addressRegion: "Eastern Cape", addressCountry: "ZA" } },
+  });
+}
+
+export function lowriderHead(model: (typeof lowriders)[number]) {
+  const path = `/range/${model.slug}`;
+  const description = `${model.description} ${lowriderRange.wheels} wheels; ${lowriderRange.frames} frames. Colours: ${lowriderRange.colours}. Confirm model pricing and availability on WhatsApp.`;
+  const head = pageHead(path, `${model.name} | VaVa Voom Cycles`, description, model.image);
+  return {
+    ...head,
+    meta: head.meta.map((meta) => meta.property === "og:type" ? { ...meta, content: "product" } : meta),
+    scripts: [...head.scripts, jsonLd({
+      "@context": "https://schema.org", "@type": "Product", "@id": siteUrl(path + "#product"),
+      name: model.name, description, image: siteUrl(model.image), url: siteUrl(path),
+      brand: { "@type": "Brand", name: "Terrier" }, color: ["Charcoal Black", "Arctic White"],
+      // The visible price is range-wide, not a confirmed price for this model.
+    })],
+  };
+}
+
+export function performanceHead() {
+  const path = "/terrier-29";
+  const description = "Discover the Terrier 29: hydroformed aluminium, carbon-fibre components, electronic shifting, full suspension and an 11.6 kg complete bicycle weight.";
+  const head = pageHead(path, "Terrier 29 Performance MTB — VaVa Voom Cycles", description, images.performance29);
+  return {
+    ...head,
+    meta: head.meta.map((meta) => meta.property === "og:type" ? { ...meta, content: "product" } : meta),
+    scripts: [...head.scripts, jsonLd({
+      "@context": "https://schema.org", "@type": "Product", "@id": siteUrl(path + "#product"),
+      name: performance29.name, description, image: siteUrl(images.performance29), url: siteUrl(path),
+      brand: { "@type": "Brand", name: "Terrier" },
+      weight: { "@type": "QuantitativeValue", value: 11.6, unitCode: "KGM" },
+      offers: { "@type": "AggregateOffer", lowPrice: performance29.basePrice, priceCurrency: "ZAR", url: siteUrl(path) },
+    })],
   };
 }
 
@@ -127,6 +195,7 @@ export function productHead(p: Product) {
       { property: "product:price:currency", content: "ZAR" },
     ],
     scripts: [
+      ...head.scripts,
       {
         type: "application/ld+json",
         children: JSON.stringify(structuredData).replace(/</g, "\\u003c"),

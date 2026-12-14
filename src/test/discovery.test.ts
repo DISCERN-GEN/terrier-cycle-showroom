@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { baseEquipment, products } from "@/lib/catalogue";
-import { crawlerSummary, productHead, productUrl, sitemapXml } from "@/lib/seo";
+import { baseEquipment, lowriders, products } from "@/lib/catalogue";
+import { crawlerSummary, lowriderHead, performanceHead, productHead, productUrl, sitemapXml } from "@/lib/seo";
 
 describe("product discovery", () => {
   it.each(products)("publishes one URL for $name across discovery and sharing", (product) => {
@@ -8,7 +8,7 @@ describe("product discovery", () => {
     const head = productHead(product);
     expect(head.links).toContainEqual({ rel: "canonical", href: url });
     expect(head.meta).toContainEqual({ property: "og:url", content: url });
-    const script = head.scripts[0]!;
+    const script = head.scripts.find((script) => JSON.parse(script.children)["@type"] === "Product")!;
     expect(script.type).toBe("application/ld+json");
     expect(JSON.parse(script.children)).toMatchObject({
       "@type": "Product",
@@ -45,6 +45,21 @@ describe("product discovery", () => {
 });
 
 describe("Lowrider discovery", () => {
+  it.each(lowriders)("does not present a range-wide starting price as an exact $name offer", (model) => {
+    const product = lowriderHead(model).scripts.map((script) => JSON.parse(script.children)).find((data) => data["@type"] === "Product");
+    expect(product).toBeDefined();
+    expect(product.url).toBe(productUrl(model));
+    expect(product).not.toHaveProperty("offers");
+    expect(product.color).toEqual(["Charcoal Black", "Arctic White"]);
+  });
+
+  it("represents the 29-inch starting price as a minimum, not a fixed offer", () => {
+    const product = performanceHead().scripts.map((script) => JSON.parse(script.children)).find((data) => data["@type"] === "Product");
+    expect(product.offers).toMatchObject({ "@type": "AggregateOffer", lowPrice: 3890, priceCurrency: "ZAR" });
+    expect(product.offers).not.toHaveProperty("price");
+    expect(product.offers).not.toHaveProperty("availability");
+  });
+
   it("keeps both model links distinct from the junior 20-inch bike", () => {
     const sitemap = sitemapXml();
     const summary = crawlerSummary();

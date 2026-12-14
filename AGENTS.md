@@ -38,3 +38,5 @@ use the editor.
 - Use the shared site-container utility for full-width content gutters and width; consistent page alignment keeps layouts calm across screen sizes.
 
 - Store replacement catalogue media as fresh Lovable asset pointers and retain previous pointers; existing deployments must keep their images.
+- Keep share-only 1200×630 renditions in src/lib/social-images.ts, separate from displayed catalogue photos, so social sizing never changes site imagery.
+- Structured data uses shared catalogue facts and visible page claims; omit model-level offers when only range-wide pricing is known to avoid misleading search results.

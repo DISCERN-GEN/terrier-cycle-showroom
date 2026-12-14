@@ -3,7 +3,7 @@ import { images } from "@/lib/showroom-images";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { MSG } from "@/lib/catalogue";
-import { pageHead } from "@/lib/seo";
+import { performanceHead } from "@/lib/seo";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 
 const specifications = [
@@ -20,13 +20,7 @@ const specifications = [
 ] as const;
 
 export const Route = createFileRoute("/terrier-29")({
-  head: () =>
-    pageHead(
-      "/terrier-29",
-      "Terrier 29 Performance MTB — VaVa Voom Cycles",
-      "Discover the Terrier 29: hydroformed aluminium, carbon-fibre components, electronic shifting, full suspension and an 11.6 kg complete bicycle weight.",
-      images.performance29,
-    ),
+  head: performanceHead,
   component: Terrier29Page,
 });
 

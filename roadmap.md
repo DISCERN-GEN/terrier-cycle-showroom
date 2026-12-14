@@ -4,3 +4,7 @@
 - [x] Verify desktop/mobile pages, catalogue navigation and WhatsApp links
 - [x] Install supplied December catalogue posters and Terrier 29 imagery
 - [x] Verify all nine image matches, prices, page layouts and WhatsApp handoffs
+- [x] Create lightweight share images for every public page using existing page imagery
+- [x] Complete product, business and breadcrumb structured data
+- [x] Verify metadata, sharing controls, sitemap and tests
+- [ ] Replace legal drafts — waiting for owner-approved wording

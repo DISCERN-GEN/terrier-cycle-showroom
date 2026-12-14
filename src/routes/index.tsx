@@ -1,6 +1,6 @@
 import { ColourOptions } from "@/components/site/ColourOptions";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Factory, House, Truck } from "lucide-react";
 import { formatRand, products } from "@/lib/catalogue";
 import { images } from "@/lib/showroom-images";
 import { pageHead } from "@/lib/seo";
@@ -83,6 +83,58 @@ function Index() {
               </h3>
             </Link>
           ))}
+        </div>
+      </section>
+      <section className="site-container border-t py-10 lg:py-14" aria-labelledby="factory-direct-heading">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow border-l-4 border-lime-400 pl-3">The TERRIER business model</p>
+            <h2 id="factory-direct-heading" className="sport-heading mt-4 text-4xl">
+              Direct from our factory. Straight to your door.
+            </h2>
+            <p className="mt-4 text-lg font-bold">Great bicycles. Fair prices. No unnecessary markups.</p>
+            <p className="mt-3">
+              Operating from our factory in Randburg, Johannesburg, we sell directly to our
+              customers through our online showroom. We do not operate physical retail shops
+              or showrooms, so we can pass the savings on to you.
+            </p>
+            <Link to="/range" className="mt-5 inline-flex min-h-11 items-center gap-2 bg-lime-400 px-5 py-3 font-bold text-black">
+              Explore the TERRIER range <ArrowRight size={17} />
+            </Link>
+          </div>
+          <div>
+            <div className="grid grid-cols-3 items-center gap-2 border-y py-5 text-center">
+              <div className="flex flex-col items-center gap-2">
+                <Factory aria-hidden="true" size={30} />
+                <span className="text-sm font-bold">Our factory</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Truck aria-hidden="true" size={30} />
+                <span className="text-sm font-bold">Direct delivery</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <House aria-hidden="true" size={30} />
+                <span className="text-sm font-bold">Your home</span>
+              </div>
+            </div>
+            <dl className="mt-3 divide-y">
+              <div className="py-3">
+                <dt className="font-bold">No expensive retail showrooms</dt>
+                <dd className="mt-1 text-sm">Lower operating overheads mean better prices for you.</dd>
+              </div>
+              <div className="py-3">
+                <dt className="font-bold">No middlemen or additional retail markups</dt>
+                <dd className="mt-1 text-sm">Buy directly from the manufacturer.</dd>
+              </div>
+              <div className="py-3">
+                <dt className="font-bold">Nationwide delivery</dt>
+                <dd className="mt-1 text-sm">From our factory to your doorstep, anywhere in South Africa.</dd>
+              </div>
+            </dl>
+            <p className="sport-heading mt-5 border-l-4 border-lime-400 pl-3 text-2xl">
+              We cut out the middlemen. Not the quality.
+            </p>
+          </div>
         </div>
       </section>
       <section className="site-container py-8">

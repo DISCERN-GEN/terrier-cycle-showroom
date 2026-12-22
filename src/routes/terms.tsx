@@ -16,7 +16,9 @@ const sections = [
     "quote",
     "Your quote and payment",
     "Before you commit, we will send a written quote you can save. It sets out the specification, availability, deposit, balance, payment method, timing and total in South African rand, including upgrades, delivery, applicable taxes and other charges. Check it, ask us to correct mistakes or withdraw before placing your order.",
-    "Our standard process is for you to accept the quote in writing and for our team to confirm the order in writing. Pay only using verified instructions. Call us to check any change of banking details. We credit your deposit towards the price. Public social posts invite you to contact us. We use your order details to fulfil the order, arrange delivery with our courier and handle support. An enquiry does not sign you up for marketing. Later catalogue or website changes do not change your agreement. Save the quote, confirmation and these terms for your records."
+    "Our standard process is for you to accept the quote in writing and for our team to confirm the order in writing. We credit your deposit towards the price.",
+    `You can also pay via WhatsApp Payments through our official WhatsApp number (${COMPANY.phone}). Check the recipient and amount against your written quote before paying. If anything differs or the banking details change, call us on that number first. Never send your PIN, one-time password or full card details in a chat.`,
+    "Public social posts invite you to contact us. We use your order details to fulfil the order, arrange delivery with our courier and handle support. An enquiry does not sign you up for marketing. Later catalogue or website changes do not change your agreement. Save the quote, confirmation and these terms for your records."
   ],
   [
     "custom",
@@ -87,7 +89,7 @@ function Terms() {
   return (
     <>
       <PageHero eyebrow="TERRIER Cycles · South Africa" title="Terms of use and sale">
-        Retail orders with VaVa Voom Cycles · Updated 22 December 2026
+        Retail orders with VaVa Voom Cycles · Updated 23 December 2026
       </PageHero>
       <div className="site-container py-12 md:py-20">
         <div className="mb-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-border pb-6 print:hidden">

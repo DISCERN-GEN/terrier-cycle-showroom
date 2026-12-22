@@ -8,7 +8,7 @@ const sections = [
   [
     "orders",
     "Buying from TERRIER",
-    "VaVa Voom Cycles sells TERRIER bicycles factory-direct in South Africa. Our Randburg factory is closed to walk-ins. Our office is in Willowmore, Eastern Cape. Contact us before sending a bicycle back.",
+    "VaVa Voom Cycles sells TERRIER bicycles factory-direct in South Africa. Our Randburg factory is closed to walk-ins. Email us at voomcycles@gmail.com for orders, complaints and legal notices. Contact us before sending a bicycle back.",
     "Our website is a catalogue at terrier-cycle-showroom.lovable.app. You can enquire through WhatsApp or email. The automated assistant gives guidance only. A member of our team confirms stock, fit, price and delivery with you. Never send the assistant payment details, identity documents or a child’s identifying information.",
     "Products marked Coming Soon, Coming Next or In Development are unavailable for purchase. Images illustrate the range. We will confirm the actual model, colour, components and any final assembly required before you order. We need your agreement for substitutions."
   ],
@@ -114,7 +114,7 @@ function Terms() {
             ))}
             <div className="space-y-3 border-t border-border pt-6">
               <h2 className="font-display text-2xl font-bold">Get help</h2>
-              <p>Send notices to <a className="break-all underline" href={"mailto:" + COMPANY.email}>{COMPANY.email}</a> or <a className="underline" href={waLink("Hello TERRIER, I need help with an order.")}>WhatsApp {COMPANY.phone}</a>.</p>
+              <p>Email legal notices to <a className="break-all underline" href={"mailto:" + COMPANY.email}>{COMPANY.email}</a>. For order support, use <a className="underline" href={waLink("Hello TERRIER, I need help with an order.")}>WhatsApp {COMPANY.phone}</a>.</p>
               <a className="block underline" href="https://www.cgso.org.za/">Consumer Goods and Services Ombud</a>
               <a className="block underline" href="https://thencc.org.za/complaints/">National Consumer Commission</a>
             </div>
